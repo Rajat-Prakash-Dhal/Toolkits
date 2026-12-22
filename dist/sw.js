@@ -1,0 +1,4 @@
+const CACHE="omnikit-fc76c8b443e3",SHELL=["./","./index.html","./icon.svg","./manifest.webmanifest","./assets/index-IJLTEyv5.js","./assets/index-9-kG-Nmn.css"];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omnikit-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin||r.headers.has('range'))return;if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;}e.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r);if(cached)return cached;const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res;}));});

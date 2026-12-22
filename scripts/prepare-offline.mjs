@@ -1,0 +1,8 @@
+import fs from 'node:fs';import path from 'node:path';import {createHash} from 'node:crypto';
+const root='dist',html=fs.readFileSync(path.join(root,'index.html'),'utf8');const list=['./','./index.html','./icon.svg','./manifest.webmanifest',...Array.from(html.matchAll(/(?:src|href)="(\.\/assets\/[^"]+)"/g),m=>m[1])];const v='omnikit-'+createHash('sha256').update(html).digest('hex').slice(0,12);
+fs.writeFileSync(path.join(root,'sw.js'),`const CACHE=${JSON.stringify(v)},SHELL=${JSON.stringify(list)};
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omnikit-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin||r.headers.has('range'))return;if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;}e.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r);if(cached)return cached;const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res;}));});
+`);
+const files=[];const walk=d=>{for(const x of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,x.name);x.isDirectory()?walk(p):files.push([p,fs.statSync(p).size])}};walk(root);const tooLarge=files.filter(([,size])=>size>25*1024*1024);if(tooLarge.length)throw Error('Assets exceed 25 MiB: '+JSON.stringify(tooLarge));console.log('Static assets:',files.length,'Largest:',files.sort((a,b)=>b[1]-a[1]).slice(0,3));
