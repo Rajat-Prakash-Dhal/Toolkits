@@ -18,3 +18,6 @@
 - Production Chromium verified. Safari/Firefox, offline revisit, physical devices, large documents, real-world OCR accuracy and model cancellation after the last code adjustment have not been independently tested. OCR accepts only English model. No handwriting accuracy promise.
 
 No claim of universal browser support. Model license checks above are based on local installed package metadata and accompanying license/copyright files, not an independent legal audit.
+
+## v3.0 preservation check
+The three model/runtime SHA-256 values above were rechecked against the exact v2.0.0 archive and match. No new weights, license or engine introduced. Model stores retain their cache names and now publish install/delete status events to all open tools. Prior Chromium observations are legacy evidence only; v3 live-browser inference and offline use must be rerun. Licensing provenance files are bundled unchanged; no independent legal audit.

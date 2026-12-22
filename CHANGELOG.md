@@ -1,0 +1,16 @@
+# Changelog
+
+## 3.0.0 — The Workspace Update
+Foundation: exact public GitHub tag v2.0.0, commit a0bc90c96e871f4424421e5baca721b2a8fc52b7.
+- Retains the 113 existing utility IDs across 18 collections; no placeholder utility registrations. Adds three working workspace surfaces.
+- Persistent tab strip and active in-memory tool components, keyboard searchable commands, online state, and per-tool lazy load error boundary.
+- Project-specific saved records, IndexedDB files, compatible file and text selection, opt-in download capture, local backup and restore.
+- Sequential batch checksum and image conversion/compression with ZIP report.
+- Versioned, selective offline pack generation and storage inventory; installable PWA icons/manifest; model-caches kept separate.
+- Model install/remove status synchronized across open tools.
+- Focus indicators, reduced motion, dialog keyboard navigation, mobile tab strip, storage error messages.
+- Added migration, backup-validation, compatibility and service worker tests; added optional browser workspace regression script.
+- Production build and automated checks verified; live browser validation blocked in this environment. See TEST_RESULTS.md before release.
+
+## 2.0.0 / 1.1.0
+The retrieved v2.0.0 tag internally declared version 1.1.0, and registered 113 tools; v3 updates package version metadata to 3.0.0. Legacy documentation and model verification are retained for reference. No claim that prior observations are fresh v3 browser evidence.

@@ -1,0 +1,61 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> omnikit@3.0.0 test
+> node --test tests/*.test.mjs
+
+✔ JSON formatting and validation (2.315192ms)
+✔ Unicode Base64 roundtrip and malformed input (0.731914ms)
+✔ JWT decode does not verify signature (0.924923ms)
+✔ SHA-256 known vector (22.637337ms)
+✔ UUID v4 version/variant and uniqueness (4.76175ms)
+✔ URI component roundtrip (1.896042ms)
+✔ Timestamp conversion seconds/ms and invalid date (0.556557ms)
+✔ CSV multiline and escaped fields (2.406583ms)
+✔ CSV rejects invalid rows and duplicate headers (0.485204ms)
+✔ Diff respects duplicate lines and changed text (0.594548ms)
+✔ Regex global matches, empty matches and invalid expressions (0.566416ms)
+✔ Cron UTC weekdays, steps and invalid schedule (2.647793ms)
+✔ Cron leap day and DOM/DOW OR (2.227038ms)
+✔ SQL keeps literals, comments and comparison operators intact (1.080724ms)
+✔ unit conversions with exact benchmarks (5.780989ms)
+✔ loan formula, zero-rate limit, compound growth (0.305269ms)
+✔ color conversion validates input (2.164622ms)
+✔ random integers and bounds (6.558393ms)
+✔ summary statistics (0.326398ms)
+✔ CSV quoting and multiline roundtrip (2.048957ms)
+✔ CSV cleanup and malformed values (0.349932ms)
+✔ PDF selection preserves requested order and duplicates (0.614134ms)
+✔ PDF copy and rotate roundtrip (66.021052ms)
+✔ WAV PCM layout and clipping (0.98206ms)
+✔ speed resampling changes duration (0.806111ms)
+✔ AES-GCM authenticated roundtrip and wrong password (497.15834ms)
+✔ SHA-256 known binary checksum (1.455811ms)
+✔ ZIP compressed archive roundtrip (24.246908ms)
+✔ four templates conditionally order experience and projects (3.114742ms)
+✔ legacy resume migration preserves profile and experience (0.808416ms)
+✔ pagination rejects oversized and excess pages (0.350313ms)
+✔ links reject non-HTTP URL schemes (0.62822ms)
+✔ flood removes connected white background without center (0.757611ms)
+✔ model segmentation returns mask and recognizes contrasting center (0.991317ms)
+✔ batch sizing fit fill stretch (0.374508ms)
+✔ boundary values (0.277817ms)
+✔ IPv4 subnet (1.032012ms)
+✔ pairwise generator covers all combinations (1.500936ms)
+✔ redact and keywords (17.334718ms)
+✔ CSV profiling, pivot and compare (1.37451ms)
+✔ safe Boolean parser (1.786638ms)
+✔ HAR parsing (2.564647ms)
+✔ production offline manifest has exact existing, bounded and selective assets (54.326043ms)
+✔ service worker lifecycle, offline shell and asset routing with simulated CacheStorage (37.331321ms)
+✔ legacy default retains keys while projects isolate data (1.939423ms)
+✔ file chaining checks exact extension and MIME family (0.325947ms)
+✔ tabs preserve order, deduplicate and cap (3.463321ms)
+✔ backup validates version and rejects foreign settings, bad data and invalid project (1.319448ms)
+ℹ tests 48
+ℹ suites 0
+ℹ pass 48
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1417.655741

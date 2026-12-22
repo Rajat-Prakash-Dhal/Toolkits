@@ -2,5 +2,5 @@ export const model={id:'edge-segmentation-v1',label:'Lightweight background segm
 const CACHE='omnikit-models-v1';const url=()=>new URL('./models/'+model.file,document.baseURI).href;
 export async function getModel(){if(!('caches' in window))throw Error('Model cache requires a secure browser origin (HTTPS or localhost).');const c=await caches.open(CACHE),r=await c.match(url());if(!r)return null;return validate(await r.json())}
 function validate(m:any){if(m.id!==model.id||m.license!=='MIT'||!Array.isArray(m.weights)||m.weights.length!==4||m.weights.some((x:any)=>typeof x!=='number'||!Number.isFinite(x)))throw Error('Invalid model');return m as {weights:number[]}}
-export async function installModel(){const r=await fetch(url(),{cache:'no-store'});if(!r.ok)throw Error('Local model download failed');const copy=r.clone(),m=validate(await r.json());const c=await caches.open(CACHE);await c.put(url(),copy);return m}
-export async function deleteModel(){const c=await caches.open(CACHE);await c.delete(url());}
+export async function installModel(){const r=await fetch(url(),{cache:'no-store'});if(!r.ok)throw Error('Local model download failed');const copy=r.clone(),m=validate(await r.json());const c=await caches.open(CACHE);await c.put(url(),copy);window.dispatchEvent(new Event("omnikit-models"));return m}
+export async function deleteModel(){const c=await caches.open(CACHE);await c.delete(url());window.dispatchEvent(new Event("omnikit-models"));}

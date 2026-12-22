@@ -1,0 +1,290 @@
+{
+  "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.mjs": {
+    "file": "assets/pdf-CPypWGTn.js",
+    "name": "pdf",
+    "src": "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.mjs",
+    "isDynamicEntry": true
+  },
+  "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.worker.min.mjs": {
+    "file": "assets/pdf.worker.min-FHbmGBN0.mjs",
+    "src": "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.worker.min.mjs"
+  },
+  "_data-v42TKjbK.js": {
+    "file": "assets/data-v42TKjbK.js",
+    "name": "data",
+    "imports": [
+      "_dev-core-CFdsvsXU.js"
+    ]
+  },
+  "_dev-core-CFdsvsXU.js": {
+    "file": "assets/dev-core-CFdsvsXU.js",
+    "name": "dev-core"
+  },
+  "_index-DMQTJy3b.js": {
+    "file": "assets/index-DMQTJy3b.js",
+    "name": "index"
+  },
+  "_index-DhJBIwW6.js": {
+    "file": "assets/index-DhJBIwW6.js",
+    "name": "index",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "_math-BWKIJc4g.js": {
+    "file": "assets/math-BWKIJc4g.js",
+    "name": "math"
+  },
+  "_pdf-pages-CmxZwWmm.js": {
+    "file": "assets/pdf-pages-CmxZwWmm.js",
+    "name": "pdf-pages",
+    "imports": [
+      "index.html",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "_pdf.worker.min-DQS83IQh.js": {
+    "file": "assets/pdf.worker.min-DQS83IQh.js",
+    "name": "pdf.worker.min",
+    "assets": [
+      "assets/pdf.worker.min-FHbmGBN0.mjs"
+    ]
+  },
+  "index.html": {
+    "file": "assets/index-Dd0p7kkB.js",
+    "name": "index",
+    "src": "index.html",
+    "isEntry": true,
+    "dynamicImports": [
+      "src/Workspace.tsx",
+      "src/Workspace.tsx",
+      "src/Workspace.tsx",
+      "src/tools/Extra.tsx",
+      "src/tools/AdvancedImage.tsx",
+      "src/tools/Ocr.tsx",
+      "src/tools/PdfExtras.tsx",
+      "src/tools/Models.tsx",
+      "src/tools/Diagram.tsx",
+      "src/tools/Resume.tsx",
+      "src/tools/Image.tsx",
+      "src/tools/Pdf.tsx",
+      "src/tools/Video.tsx",
+      "src/tools/Audio.tsx",
+      "src/tools/Developer.tsx",
+      "src/tools/Everyday.tsx",
+      "src/tools/Data.tsx",
+      "src/tools/Privacy.tsx",
+      "src/tools/Productivity.tsx",
+      "src/tools/Device.tsx",
+      "src/tools/Files.tsx"
+    ],
+    "css": [
+      "assets/index-BtrMIHe2.css"
+    ]
+  },
+  "src/Workspace.tsx": {
+    "file": "assets/Workspace-DIpasw0G.js",
+    "name": "Workspace",
+    "src": "src/Workspace.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-DhJBIwW6.js",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "src/tools/AdvancedImage.tsx": {
+    "file": "assets/AdvancedImage-CVXSAmG3.js",
+    "name": "AdvancedImage",
+    "src": "src/tools/AdvancedImage.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-DhJBIwW6.js",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "src/tools/Audio.tsx": {
+    "file": "assets/Audio-D6d8maeH.js",
+    "name": "Audio",
+    "src": "src/tools/Audio.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Data.tsx": {
+    "file": "assets/Data-CIJIz3M0.js",
+    "name": "Data",
+    "src": "src/tools/Data.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_data-v42TKjbK.js",
+      "_math-BWKIJc4g.js",
+      "_dev-core-CFdsvsXU.js"
+    ]
+  },
+  "src/tools/Developer.tsx": {
+    "file": "assets/Developer-B-fGVQnr.js",
+    "name": "Developer",
+    "src": "src/tools/Developer.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_dev-core-CFdsvsXU.js"
+    ]
+  },
+  "src/tools/Device.tsx": {
+    "file": "assets/Device-BdY1Frc5.js",
+    "name": "Device",
+    "src": "src/tools/Device.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Diagram.tsx": {
+    "file": "assets/Diagram-CTpWbWgh.js",
+    "name": "Diagram",
+    "src": "src/tools/Diagram.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Everyday.tsx": {
+    "file": "assets/Everyday-DHuPcjiS.js",
+    "name": "Everyday",
+    "src": "src/tools/Everyday.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_math-BWKIJc4g.js"
+    ]
+  },
+  "src/tools/Extra.tsx": {
+    "file": "assets/Extra-DnuKjIhG.js",
+    "name": "Extra",
+    "src": "src/tools/Extra.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_data-v42TKjbK.js",
+      "_dev-core-CFdsvsXU.js"
+    ]
+  },
+  "src/tools/Files.tsx": {
+    "file": "assets/Files-DF4JTT5-.js",
+    "name": "Files",
+    "src": "src/tools/Files.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_index-DhJBIwW6.js",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "src/tools/Image.tsx": {
+    "file": "assets/Image-Dx1F2Zd9.js",
+    "name": "Image",
+    "src": "src/tools/Image.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Models.tsx": {
+    "file": "assets/Models-BzlsSOSc.js",
+    "name": "Models",
+    "src": "src/tools/Models.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "src/tools/AdvancedImage.tsx",
+      "src/tools/Ocr.tsx",
+      "_index-DhJBIwW6.js",
+      "_index-DMQTJy3b.js",
+      "_pdf.worker.min-DQS83IQh.js"
+    ]
+  },
+  "src/tools/Ocr.tsx": {
+    "file": "assets/Ocr-YN70l5FD.js",
+    "name": "Ocr",
+    "src": "src/tools/Ocr.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_pdf.worker.min-DQS83IQh.js"
+    ],
+    "dynamicImports": [
+      "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.mjs"
+    ]
+  },
+  "src/tools/Pdf.tsx": {
+    "file": "assets/Pdf-DdG_a-aI.js",
+    "name": "Pdf",
+    "src": "src/tools/Pdf.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_pdf-pages-CmxZwWmm.js",
+      "_pdf.worker.min-DQS83IQh.js",
+      "_index-DMQTJy3b.js"
+    ],
+    "dynamicImports": [
+      "../../../../opt/codex/runtimes/codex-primary-runtime/dependencies/node/node_modules/pdfjs-dist/build/pdf.mjs",
+      "_index-DhJBIwW6.js"
+    ]
+  },
+  "src/tools/PdfExtras.tsx": {
+    "file": "assets/PdfExtras-D7L5Day8.js",
+    "name": "PdfExtras",
+    "src": "src/tools/PdfExtras.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_pdf-pages-CmxZwWmm.js",
+      "_index-DMQTJy3b.js"
+    ]
+  },
+  "src/tools/Privacy.tsx": {
+    "file": "assets/Privacy-ogLONhiR.js",
+    "name": "Privacy",
+    "src": "src/tools/Privacy.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html",
+      "_math-BWKIJc4g.js"
+    ]
+  },
+  "src/tools/Productivity.tsx": {
+    "file": "assets/Productivity-h5kuAOv0.js",
+    "name": "Productivity",
+    "src": "src/tools/Productivity.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Resume.tsx": {
+    "file": "assets/Resume-DtgxKdPl.js",
+    "name": "Resume",
+    "src": "src/tools/Resume.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  },
+  "src/tools/Video.tsx": {
+    "file": "assets/Video-D6L4bUkC.js",
+    "name": "Video",
+    "src": "src/tools/Video.tsx",
+    "isDynamicEntry": true,
+    "imports": [
+      "index.html"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# Architecture — OmniKit 3.0
+
+## Runtime
+React + TypeScript + Vite. Existing tool modules remain lazy imported by collection. A shared application frame handles hash routes, bookmarks, palette and tabs. Tool components remain mounted while their tab is open (max eight); device tools unmount when inactive to release hardware. Existing media, PDF, canvas, crypto, regex and AI engines continue to process locally. No API server, remote inference, account, database server, telemetry or collaboration. No additional npm runtime dependency.
+
+## Client storage
+- localStorage: existing `omnikit:*` keys remain intact in the default Personal workspace. New projects scope existing saved tools under `omnikit:project:<id>:<key>`. Global theme/bookmarks/recent/project index remain shared. Project switching is a page reload, so only data saved by a tool or explicit imports survives.
+- IndexedDB: `omnikit-workspace`, schema 1, assets store keyed by UUID (project ID, name, type, source, timestamp, Blob). Files imported or captured with explicit opt-in, max 100 MiB total. Browser quota may be smaller. No encryption at rest; same-origin device users can access the data.
+- CacheStorage: content-derived `omnikit-app-v3-<hash>` shell and selected code/assets; separate pre-existing model and OCR caches. Activation deletes obsolete OmniKit app caches, never model caches or unrelated caches. Wait for old client tabs to close before an update activates.
+- Backup version 3: JSON settings + base64 file bytes; validates version, key prefix, project list, asset metadata and size. IDB replacement is transactional; settings rollback attempted on failure. Not a fully atomic cross-storage transaction across a browser crash. No models or cache, and no arbitrary React in-memory data. Avoid editing the backup by hand; protect it as private data.
+
+## Chaining
+Exports via shared download helper optionally write a project-scoped Blob while preserving ordinary downloads. Shared file input selects stored assets with MIME/extension acceptance checks and existing file-size constraints; text fields accept text-like files up to 4 MiB. A user directs each step. Custom input controls or browser print that bypass the shared download/FileDrop helpers may still require ordinary export/import. A stored ZIP is not automatically unzipped into project assets.
+
+## Offline build
+Vite manifest maps runtime chunks. The post-build script derives content hash from built static assets and build generator. The shell includes entry JS/CSS, icons, manifest and offline pack index. Each collection includes static/dynamic dependencies, worker and examples/runtime assets where needed. Shared chunks may appear in multiple packs and are deduplicated in CacheStorage. Cache installations are HTTPS/localhost-only, and no offline package automatically downloads optional AI runtime or model weights. Incompatible/unavailable chunks show a recoverable message instead of blank app.
+
+## Batch
+Sequential iteration bounds concurrent processing and validates operation settings. SHA-256 uses SubtleCrypto. Image conversions use ImageBitmap and canvas with pixel limits, encoding format validation, and bitmap cleanup. JSZip aggregates results and a report; errors per file don't block other files. This is not generic batching for every tool, nor a background persistent job queue. Existing batch resize and rename remain.
+
+## Security and privacy
+Static security headers retain same-origin CSP and permissions policy. Camera/mic/screen require user grants. Data is never sent to a processing API. Fetches are for static same-origin assets/model downloads. Browser storage/backup is not encrypted; users can choose not to capture exports and remove project files. Cloudflare Pages serves static files; do not enable Workers/Functions/D1 for this app. Pulse resources remain separate. Static hosting still consumes normal static asset bandwidth/build allocations.
+
+## Performance and accessibility
+Initial route loads entry and CSS only; large PDF and OCR payloads remain optional. Eight live tabs bound normal UI memory; large inputs still depend on available device RAM. Cached file-list reads are shared across controls. Keyboard search, close controls, skip link, focus outlines, reduced motion and live status are provided. This is not a certified WCAG audit or a measured cross-browser performance benchmark.

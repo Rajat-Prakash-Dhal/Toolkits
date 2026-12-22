@@ -1,28 +1,47 @@
-# OmniKit v1.1 — verification results
+# OmniKit v3.0 — verification results
 
-## Automated verification
-- Original source: exact saved v1.0 archive SHA-256 dcd1102e84cbf8152cbe8be226dec7ace8b2a404629e902d1632ae9f828be5ec.
-- Verified retained registry: original 78 IDs, 113 total, zero missing. 18 collections.
-- Node test suite: 42 passed, 0 failed (28 original + 14 new).
-- New automated tests cover four resume variants and ordering, legacy migration, page limits, safe links, connected background masks, learned mask, resize fit/fill/stretch, boundary values, subnet calculation, pairwise coverage, redaction/keywords, CSV transformations, Boolean parsing, HAR summary.
-- TypeScript validation, Vite production build, static per-asset size validation: passed.
-- Fresh registry npm install not exercised in restricted environment. Prebuilt production dist is included.
+## Source integrity
+- Exact GitHub public tag v2.0.0, commit a0bc90c96e871f4424421e5baca721b2a8fc52b7.
+- Retrieved ZIP SHA-256: 08ae443758f9fa0708efc47c0f0d6fd0036a5348874b8876cf67230855ad394c.
+- Registry byte-for-byte unchanged: **113 existing tools / 18 collections**. 16 of 18 tool modules byte-identical; the other two (AdvancedImage and Ocr) change only install-status event synchronization and error handling. All 5 model files, 7 OCR files and 196 PDF support files byte-identical.
+- Existing dependencies and pinned lockfile versions preserved; only version metadata changed. No new backend, accounts or API dependencies. Build used available preinstalled matching versions, not a fresh npm registry install.
 
-## Browser smoke checks, local Chromium
-| Flow | Observed |
+## Passed in this execution environment
+| Check | Result |
 |---|---|
-| Dashboard | 113 tools, 18 collections |
-| ATS professional | Rendered profile text with computed text-align: justify; Projects below Work Experience |
-| Hand-in fresher | Required-photo error and export disabled before photo |
-| Resume overflow | Lengthy summary generated overflow error; export disabled |
-| Optional two pages | Rendered 2 measured A4 preview pages with long content; reverting to 1 page raised overflow error and disabled export |
-| Conventional background mask | Example PNG processed, 33 ms |
-| Local AI background mask | Downloaded original model, mask generated, 71 ms |
-| Pairwise | 6 output rows across 3 sample parameters |
-| PDF numbering | Produced 1.6 KB PDF |
-| OCR | Asset download succeeded; recognized exact fixture text: OMNIKIT LOCAL OCR / Browser only 12345 |
-| PDF selectable text | Output both pages from fixture |
-| PDF Local AI OCR | Output both rendered pages from fixture |
-| Model deletion | Both managers reported Not installed after delete |
+| Original unit/engine regression suite | 42/42 |
+| New workspace tests | 4/4 |
+| New generated offline/service worker simulation tests | 2/2 |
+| Total Node tests | **48 passed, 0 failed, 0 skipped** |
+| TypeScript typecheck | Passed |
+| Vite production build | Passed |
+| Offline pack generation | 19 packs, all required generated files exist |
+| Simulated cache lifecycle | Passed: shell install, stale app-cache cleanup, model/unrelated cache preservation, offline navigation and asset responses |
+| Legacy storage migration logic | Passed: unchanged default keys, project isolation, shared global keys |
+| Compatible file selection | Passed: MIME family and extension filtering |
+| Backup validation | Passed: version, foreign key and malformed payload rejection |
+| Production size guard | Passed: 257 static files; largest 2,855,361 bytes, below 25 MiB |
+| Model integrity | Passed: segmentation, OCR trained-data and WASM SHA-256 match previous documentation |
 
-Actual browser preview was production build. Final small cancellation/dev compatibility changes were checked by TypeScript/build and Node tests, not retested via browser. The optional Playwright script illustrates repeatable browser verification, but the local Chromium binary in this execution environment was absent and that script could not run here; actual browser checks used the managed Chromium preview. PDF printing/physical output, full hand-in photo upload workflow, every original/new tool end-to-end, complete offline behavior, camera/microphone access, device hardware, Safari/Firefox, large data and Cloudflare live hosting have not been validated. No deployment or external account changes were performed.
+## Build footprint (local measured file sizes)
+- v2 main JS: 270,068 bytes raw; 83,042 bytes gzip. v3 main JS: 283,080 bytes raw; 86,954 bytes gzip (about +3.9 KB gzip).
+- v3 CSS: 24,353 bytes raw; 6,078 bytes gzip. Initial offline shell: 336,009 bytes raw excluding duplicate root response. Production dist: 11,302,072 bytes.
+- OCR runtime + English model: 5,103,406 bytes; not included in initial shell or offline code packs.
+- Lazy-loading and shared asset caching verified through the build manifest. These are artifact sizes, not measured browser launch times, CPU or RAM benchmarks.
+
+## Not verified in a real browser in v3
+The supplied Chromium/Playwright browser tests could not launch because the local Chromium executable was missing (exit 127); Vite preview also encountered a local network-interface error. The separate cloud browser could not connect to the local static preview. Therefore **real offline reload, PWA install, interactive workspace/backup round-trip, tool chaining, batch ZIP generation via UI, v3 OCR, browser hardware, actual print output, accessibility audit, Safari/Firefox and per-tool end-to-end regression remain unverified**. Do not treat this as a fully browser-certified release. Legacy prior-browser results are retained in LEGACY_TEST_RESULTS.md and are not v3 evidence.
+
+## Reproduce
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 4173 --directory dist
+# in another terminal, install Playwright locally and its Chromium:
+npm install --no-save playwright
+npx playwright install chromium
+node tests/browser-smoke.mjs
+node tests/workspace-browser.mjs
+```
+Tests are intended to run from the project root; use a separate browser test profile. The browser scripts are included but unexecuted in this environment. See OFFLINE_COMPATIBILITY.md for manual checks. No deployment or GitHub push performed.

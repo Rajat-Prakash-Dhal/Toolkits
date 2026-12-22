@@ -1,6 +1,25 @@
-# OmniKit v1.1
+# OmniKit v3.0 — The Workspace Update
 
 A browser-only utility workspace by Rajat Prakash Dhal. 113 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+
+## What's new in 3.0
+- Workspace tab strip: open up to eight tools, switch between them without losing in-memory state, and close individual tools. Open tool IDs persist per project across reloads. Transient inputs and results do not survive a reload; existing saved records do. Device tools are unmounted on switch to release hardware.
+- Projects & files: create, switch, rename or remove local projects; import and remove files; optional per-project capture of downloads; compatible workspace file picker in shared file and text controls.
+- Storage & offline: estimated origin usage, persistent storage request, cache inventory, versioned cache, 19 selective packs, clear optional app assets without deleting files/models.
+- PWA: installable manifest and icons, offline shell, error recovery for unavailable uncached tools, pending updates activate after old tabs close.
+- Batch processing: multi-file image conversion/compression and SHA-256 checksums, sequential processing, ZIP output and per-file error report. Existing batch pixel resizer and batch rename retained.
+- Global search/command palette: Ctrl/Cmd+K, category and purpose search, up/down arrows, Enter, Escape, and workspace commands.
+- Local AI: existing MIT lightweight segmentation and Apache-2.0 English OCR retained; model status synchronization across open tabs.
+- Workspace backup: JSON snapshot of all OmniKit settings and project assets; explicit replacement confirmation. Models and cached code are excluded and can be downloaded again.
+
+## Try the workspace
+1. Open **Projects & files**. The Personal workspace retains old preferences, notes, diagrams and resumes without a destructive migration. Create or switch to a separate project if needed.
+2. Add a file, or opt into saving downloads to the project. In a compatible file tool, select the saved file from the picker. For text tools use a compatible text/CSV/JSON file selector. This is intentional, user-driven chaining, not an unattended workflow engine.
+3. Open a second tool from the command palette. Switch tabs to retain live input. Close a tab to release its resources.
+4. In **Storage & offline**, download the desired collections while online. Wait until they read Ready offline; reload once if the service worker is not controlling the page. Install AI models separately. Test offline before travelling.
+5. Back up periodically. Restore replaces this origin's OmniKit settings and project assets; it is not an import/merge operation.
+
+See [ARCHITECTURE.md](ARCHITECTURE.md), [OFFLINE_COMPATIBILITY.md](OFFLINE_COMPATIBILITY.md), [CHANGELOG.md](CHANGELOG.md) and [TEST_RESULTS.md](TEST_RESULTS.md). This package passes build and automated tests, including simulated offline service worker tests. Real browser end-to-end checks could not run in the execution environment; run the supplied browser scripts before public release.
 
 ## Start locally (macOS, Linux, Windows)
 
@@ -19,7 +38,7 @@ npm run build
 npm run preview
 ```
 
-The ZIP also includes the tested production build in `dist/` for immediate preview without installing npm packages. From the project folder:
+The ZIP also includes the production build in `dist/` for immediate preview without installing npm packages. From the project folder:
 
 ```sh
 python3 -m http.server 8080 --directory dist
@@ -45,7 +64,7 @@ Visit http://localhost:8080. Do not open index.html by double-clicking; modules 
 | Device (6) | Keyboard, mouse, solid-color screen, webcam, microphone, screen recorder |
 | Files (4) | ZIP create, ZIP extract, batch rename, basic file inspection |
 
-## v1.1 additions
+## Retained v1.1 / v2.0 tools
 
 The original 78 routes are retained. Resume Studio was replaced with the new four-template editor; the other original category implementations remain available.
 
@@ -81,18 +100,18 @@ The live A4 capacity checker measures rendered block heights at the selected fon
 - Regex evaluation uses a dedicated, time-limited Web Worker. Web Crypto implements SHA hashing, secure random values, and password-based AES-GCM encryption with PBKDF2 (310,000 iterations). Encryption is not independently security-audited.
 - Image processing uses Canvas; video uses HTMLVideoElement, Canvas captureStream, MediaRecorder and Web Audio; audio waveform operations use decoded PCM and WAV encoding.
 - JSZip handles local archive creation/extraction. Local files are not sent to any remote processing service.
-- Preferences, recent/favorite tools, diagram/resume projects, notes and tasks are saved in origin-local storage. This storage is not encrypted; clearing browser data or using private browsing may remove projects. Export backups. File processing inputs and outputs normally live in memory.
-- Production service worker caches the app shell and same-origin resources as used. First use of an uncached tool requires connectivity to load its static assets. Offline behavior is not guaranteed if the browser evicts storage. 
+- Preferences, recent/favorite tools, diagram/resume projects, notes and tasks are saved in origin-local storage. This storage is not encrypted; clearing browser data or using private browsing may remove projects. Export backups. File processing inputs and outputs normally live in memory. Files explicitly imported into a workspace, and tool downloads when export capture is enabled, are saved in local IndexedDB.
+- Production service worker caches the shell, visited tool assets, and selected offline packs. Uncached tools require connectivity. Models are separate and opt-in. Browser eviction can remove any cached data. 
 - Local fixture files are synthetic examples, not remote data. No external analytics scripts.
 - CSP restricts resources to same origin (with required browser blob/data resources and WASM execution). Hosting providers may still see normal static-page requests; the application does not upload user files.
 
 ## Cloudflare Pages deployment — separate from Pulse
 
-**No deployment has been performed.** You can test the source and prebuilt site first. Create a new GitHub repository for OmniKit (not the Pulse repository) and a separate Cloudflare Pages project when ready.
+**No deployment has been performed.** You can test the source and prebuilt site first. Use the existing Rajat-Prakash-Dhal/Toolkits repository and a separate Cloudflare Pages project from Pulse when ready.
 
 ### Git-connected build
 1. Commit this source to your own new repository; do not commit node_modules, local secrets or unrelated Pulse files. The included dist is ignored by Git because it is generated.
-2. In Cloudflare dashboard, open Workers & Pages and create a Pages project for the new repository.
+2. In Cloudflare dashboard, open Workers & Pages and create a Pages project for the existing Toolkits repository.
 3. Choose Vite or customize the build settings: production branch main, root directory repository root, build command `npm run build`, output directory `dist`, Node.js 22.19+ (if needed set NODE_VERSION=22.19.0).
 4. No application environment secrets, API keys, KV, D1, R2, Workers, Pages Functions, cron triggers, queues, or service bindings are needed. Do not add paid resources.
 5. Review the build, check the project-specific Pages URL, optional custom domain, and browser console.

@@ -1,4 +1,8 @@
-const CACHE="omnikit-4be54ca78b1b",SHELL=["./","./index.html","./icon.svg","./manifest.webmanifest","./assets/index-C4A1qQ2s.js","./assets/index-hTbCvggX.css"];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omnikit-')&&k!==CACHE&&k!=='omnikit-models-v1'&&k!=='omnikit-ocr-v1').map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET'||new URL(r.url).origin!==self.location.origin||r.headers.has('range'))return;if(new URL(r.url).pathname.includes('/models/')||new URL(r.url).pathname.includes('/ocr/')){e.respondWith(caches.open('omnikit-ocr-v1').then(async c=>(await c.match(r))||fetch(r)));return;}if(r.mode==='navigate'){e.respondWith(fetch(r).catch(()=>caches.open(CACHE).then(c=>c.match('./index.html'))));return;}e.respondWith(caches.open(CACHE).then(async c=>{const cached=await c.match(r);if(cached)return cached;const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res;}));});
+const CACHE="omnikit-app-v3-edde8ee4caa91683",SHELL=["./","index.html","icon.svg","icon-192.png","icon-512.png","manifest.webmanifest","offline-manifest.json","assets/index-Dd0p7kkB.js","assets/index-BtrMIHe2.css"];const MODELS=['omnikit-models-v1','omnikit-ocr-v1'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
+self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omnikit-')&&k!==CACHE&&!MODELS.includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('range'))return;
+if(u.pathname.includes('/models/')||u.pathname.includes('/ocr/')){e.respondWith((async()=>{for(const key of MODELS){const c=await caches.open(key),hit=await c.match(r);if(hit)return hit}return fetch(r)})());return;}
+if(r.mode==='navigate'){e.respondWith(caches.open(CACHE).then(c=>c.match('index.html')));return;}
+if(!/\/(assets|examples|pdf-assets)\//.test(u.pathname)&&!SHELL.some(f=>new URL(f,self.registration.scope).href===u.href))return;
+e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res.ok)await c.put(r,res.clone());return res;}));});
