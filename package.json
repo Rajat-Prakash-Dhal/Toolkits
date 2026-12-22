@@ -1,0 +1,10 @@
+{
+  "name": "devkit",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python3 -m http.server 8080 --directory dist",
+    "test": "node --test tests/core.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
