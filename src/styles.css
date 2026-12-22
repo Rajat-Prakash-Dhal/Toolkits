@@ -48,3 +48,11 @@
 .backup-summary{display:grid;gap:4px;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--side);overflow-wrap:anywhere}
 .backup-summary span{font-size:12px;color:var(--muted)}
 @media(max-width:760px){.backup-panel{grid-template-columns:1fr}.backup-section+ .backup-section{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:16px}}
+
+/* Accessible source link and server-readable fallback content. */
+a.card-open{color:inherit;text-decoration:none}
+a.card-open:focus-visible,.github-link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.github-link{text-decoration:none}
+.seo-fallback{max-width:900px;margin:24px auto;padding:16px 24px;line-height:1.6}
+.seo-fallback a{color:inherit;text-decoration:underline}
+.seo-fallback section{margin-block:24px}

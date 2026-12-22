@@ -1,6 +1,25 @@
-# OmniKit v3.1.2 — Workspace Backup & Restore
+# OmniKit v3.1.3 — GitHub & Search Discoverability
 
 A browser-only utility workspace by Rajat Prakash Dhal. 118 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+
+## What's new in 3.1.3
+- GitHub source link next to the theme toggle on desktop/mobile.
+- Search-friendly static HTML for the home page and all 118 working tools. Individual URLs like `tools/pdf-merge.html` open the real tool in the same workspace, not a placeholder.
+- Unique titles, descriptions, canonical URLs, social metadata, WebApplication structured data, crawlable internal links and a generated 119-URL XML sitemap.
+- Existing hash navigation remains intact; the service worker uses the repository root and caches visited direct tool pages on navigation. First visits to a direct tool URL need a network connection unless already cached.
+- GitHub Pages URL is the default canonical origin. Set `OMNIKIT_SITE_URL` at build time to an HTTPS directory URL ending in / if the domain changes.
+- No tracking, external processing, dependencies or backend.
+
+## GitHub Pages and Google Search
+Keep your existing `.github/workflows/deploy.yml` and `.git` files when applying this release. The normal workflow uses `npm ci`, `npm run build`, `npm test` and publishes `dist`. No workflow changes are needed. After deploying, confirm the homepage, `https://rajat-prakash-dhal.github.io/Toolkits/tools/pdf-merge.html` and `https://rajat-prakash-dhal.github.io/Toolkits/sitemap.xml` return successfully.
+
+1. Open [Google Search Console](https://search.google.com/search-console/).
+2. Add a URL-prefix property: `https://rajat-prakash-dhal.github.io/Toolkits/`.
+3. Choose HTML-file verification; place the exact Google-provided file in `public/`, commit and push it, wait for deployment, then verify in Search Console. Keep the file in the repository.
+4. Submit `sitemap.xml` in Sitemaps. Use URL Inspection to request indexing for the home page and a few important tool pages.
+5. Link the live site from the GitHub repository About section and your own portfolio. Monitor indexing and search queries in Search Console.
+
+A sitemap is a discovery hint, not a guarantee of indexing or ranking. GitHub project paths cannot control the origin-wide robots.txt file, so this release does not create a misleading subdirectory robots.txt. It explicitly allows indexing through page-level meta tags. Search engines decide whether to index/rank each page. No indexing request has been submitted on the user's behalf.
 
 ## What's new in 3.1.2
 - Open **Storage & data → Overview → Workspace backup & restore** to export or restore in one place. The same shared controls remain available under **Projects & files**.

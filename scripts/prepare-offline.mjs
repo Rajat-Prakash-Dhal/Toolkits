@@ -16,7 +16,7 @@ self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addA
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('omnikit-')&&k!==CACHE&&!MODELS.includes(k)).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const r=e.request,u=new URL(r.url);if(resetting||r.method!=='GET'||u.origin!==self.location.origin||r.headers.has('range'))return;
 if(u.pathname.includes('/models/')||u.pathname.includes('/ocr/')){e.respondWith((async()=>{for(const key of MODELS){const c=await caches.open(key),hit=await c.match(r);if(hit)return hit}return fetch(r)})());return;}
-if(r.mode==='navigate'){e.respondWith(caches.open(CACHE).then(async c=>(await c.match('index.html'))||fetch(r)));return;}
+if(r.mode==='navigate'){const scope=new URL(self.registration.scope);if(u.pathname===scope.pathname||u.pathname===new URL('index.html',scope).pathname){e.respondWith(caches.open(CACHE).then(async c=>(await c.match('index.html'))||fetch(r)));return;}if(u.pathname.startsWith(scope.pathname+'tools/')&&u.pathname.endsWith('.html')){e.respondWith(caches.open(CACHE).then(async c=>{try{const res=await fetch(r);if(res.ok&&!resetting)await c.put(r,res.clone());return res;}catch(error){const hit=await c.match(r);if(hit)return hit;throw error}}));return;}return;}
 if(!/\\/(assets|examples|pdf-assets)\\//.test(u.pathname)&&!SHELL.some(f=>new URL(f,self.registration.scope).href===u.href))return;
 e.respondWith(caches.open(CACHE).then(async c=>{const hit=await c.match(r);if(hit)return hit;const res=await fetch(r);if(res.ok&&!resetting)await c.put(r,res.clone());return res;}));});
 `);
