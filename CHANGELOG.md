@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.2 — Workspace Backup & Restore
+
+- Direct restore on the Storage & data overview, next to export.
+- Shared backup panel retained in Projects & files.
+- Preview project, saved file and settings/draft record counts after validation; require confirmation and reset it when the file changes.
+- Reject malformed backup base64 and transient reset markers; preserve original v3 schema and replacement semantics.
+- Added four automated validation/gating tests and a browser round-trip script.
+
 ## 3.1.1 — Consistent Reset & Drafts
 
 - Standard tool-local reset controls and 118-route control inventory.

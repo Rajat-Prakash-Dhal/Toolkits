@@ -1,6 +1,13 @@
-# OmniKit v3.1.1 — Consistent Reset & Drafts
+# OmniKit v3.1.2 — Workspace Backup & Restore
 
 A browser-only utility workspace by Rajat Prakash Dhal. 118 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+
+## What's new in 3.1.2
+- Open **Storage & data → Overview → Workspace backup & restore** to export or restore in one place. The same shared controls remain available under **Projects & files**.
+- Export saves `omnikit-workspace.json` directly to your device, including saved files, project records, drafts and preferences, without capturing the backup itself as a project asset.
+- Select a JSON backup, inspect the validated project/file/record counts, then explicitly confirm replacement of the current workspace. Invalid backups are rejected before restore; changing or clearing the selected file resets confirmation.
+- Restore replaces rather than merges data, reloads the current page, and leaves downloaded models and cache files alone. The v3 backup schema and all previous tools remain unchanged. Backups are unencrypted; keep them private, and finish processing/close other OmniKit tabs before restoring.
+- Restore is limited to a 140 MB selected file and the existing backup format validation limits. No new dependencies, backend or network services.
 
 ## What's new in 3.1.1
 - Every registered tool has a deliberate reset/clear policy; see [the 118-route audit](RESET_AUDIT.md). Transient tools reset only their own in-memory state. File tools clear files and results and restore settings to defaults. Active shared processing jobs disable the generic reset control until completion.
