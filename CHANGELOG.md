@@ -1,5 +1,23 @@
 # Changelog
 
+## 3.1.1 — Consistent Reset & Drafts
+
+- Standard tool-local reset controls and 118-route control inventory.
+- Local saved draft libraries for nine document editors, four resume templates and five diagram editors; migrate previous drafts without overwriting legacy keys.
+- New/clear/switch/rename/delete actions, confirmation on destructive actions, scoped diagram undo history and preserved document style/profile settings.
+- Clear QA forms, developer/text/calculator/data inputs and results, note bodies and unsaved task/flashcard entries.
+- Guard active processing jobs against reset and stop device tests on remount.
+- Added draft-state and reset-policy tests and browser regression script.
+
+## 3.1.0 — Quality of Life Update
+- Retained all 113 v3.0 utilities; 5 new Document Studio utilities (118 total).
+- Improved collection navigation, tool sizing, search filters and sidebar.
+- Persistent viewport-fitted whiteboard and responsive diagram canvas without forced fullscreen.
+- Document preview, templates, profiles, line-item tables, local Word/HTML/text and print/PDF export.
+- Expanded mask comparison and refinement.
+- Storage overview, files, optional downloads, reset with typed confirmation and owned-data scope.
+- New unit coverage and a live browser acceptance script; see TEST_RESULTS.md.
+
 ## 3.0.0 — The Workspace Update
 Foundation: exact public GitHub tag v2.0.0, commit a0bc90c96e871f4424421e5baca721b2a8fc52b7.
 - Retains the 113 existing utility IDs across 18 collections; no placeholder utility registrations. Adds three working workspace surfaces.

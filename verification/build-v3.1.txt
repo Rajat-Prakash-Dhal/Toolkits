@@ -1,0 +1,48 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> omnikit@3.1.0 build
+> tsc --noEmit && vite build && node scripts/prepare-offline.mjs
+
+vite v6.4.6 building for production...
+transforming...
+[plugin vite:resolve] Module "stream" has been externalized for browser compatibility, imported by "/workspace/scratch/9885a319d396/omnikit/node_modules/jszip/lib/readable-stream-browser.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+✓ 1859 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/assets/regex-worker-CJjw6MIG.js         0.47 kB
+dist/index.html                              0.68 kB │ gzip:   0.43 kB
+dist/assets/segment.worker-C1H7jnvU.js       1.42 kB
+dist/.vite/manifest.json                     7.69 kB │ gzip:   1.19 kB
+dist/assets/pdf.worker.min-FHbmGBN0.mjs  1,244.25 kB
+dist/assets/index-CGNTDjlV.css              37.20 kB │ gzip:   8.37 kB
+dist/assets/pdf.worker.min-DQS83IQh.js       0.09 kB │ gzip:   0.11 kB
+dist/assets/Models-CoBfd56C.js               0.36 kB │ gzip:   0.26 kB
+dist/assets/data-v42TKjbK.js                 0.80 kB │ gzip:   0.49 kB
+dist/assets/math-BWKIJc4g.js                 1.79 kB │ gzip:   1.08 kB
+dist/assets/PdfExtras-BWEPFFH9.js            2.21 kB │ gzip:   1.12 kB
+dist/assets/Files-Wkijpjig.js                3.20 kB │ gzip:   1.61 kB
+dist/assets/Privacy-Cj7q9w8-.js              3.94 kB │ gzip:   1.84 kB
+dist/assets/Developer-LQxWO0_X.js            4.27 kB │ gzip:   2.11 kB
+dist/assets/Audio-CvL1W3f0.js                4.57 kB │ gzip:   2.15 kB
+dist/assets/Data-BgARVC72.js                 4.62 kB │ gzip:   1.86 kB
+dist/assets/Ocr-aEPBrtNR.js                  5.71 kB │ gzip:   2.54 kB
+dist/assets/Everyday-3txXl-lV.js             5.94 kB │ gzip:   2.27 kB
+dist/assets/Image-rIi4g9NV.js                6.01 kB │ gzip:   2.53 kB
+dist/assets/Video-Cq3uW_od.js                6.17 kB │ gzip:   2.75 kB
+dist/assets/dev-core-CFdsvsXU.js             6.42 kB │ gzip:   3.07 kB
+dist/assets/Device-ClwZrrv1.js               6.44 kB │ gzip:   2.71 kB
+dist/assets/Pdf-DWgp3vlr.js                  6.52 kB │ gzip:   2.78 kB
+dist/assets/Diagram-G_20WomM.js             11.45 kB │ gzip:   4.72 kB
+dist/assets/Documents-CeKQaANc.js           12.83 kB │ gzip:   4.98 kB
+dist/assets/Extra-BW7gJkIq.js               14.19 kB │ gzip:   6.09 kB
+dist/assets/Resume-A5Y_z-Xz.js              14.53 kB │ gzip:   5.24 kB
+dist/assets/AdvancedImage-C1eMDAqK.js       14.53 kB │ gzip:   5.37 kB
+dist/assets/Productivity-Ds9xb34R.js        15.05 kB │ gzip:   5.01 kB
+dist/assets/Workspace-BwKVs8PB.js           18.78 kB │ gzip:   6.51 kB
+dist/assets/index-DMQTJy3b.js               46.01 kB │ gzip:  15.03 kB
+dist/assets/index-DxvS1L3s.js               49.48 kB │ gzip:  15.45 kB
+dist/assets/index-Cd7PrE8r.js              286.39 kB │ gzip:  88.16 kB
+dist/assets/pdf-pages-CPj39eso.js          382.98 kB │ gzip: 163.23 kB
+dist/assets/pdf-CPypWGTn.js                409.99 kB │ gzip: 122.22 kB
+✓ built in 1m 2s
+Static files: 258 Packs: 19 Cache: omnikit-app-v3-d86da03b35a727df

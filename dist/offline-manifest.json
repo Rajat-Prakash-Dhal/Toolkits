@@ -1,5 +1,5 @@
 {
-  "version": "omnikit-app-v3-edde8ee4caa91683",
+  "version": "omnikit-app-v3-d86da03b35a727df",
   "shell": [
     "./",
     "index.html",
@@ -8,32 +8,32 @@
     "icon-512.png",
     "manifest.webmanifest",
     "offline-manifest.json",
-    "assets/index-Dd0p7kkB.js",
-    "assets/index-BtrMIHe2.css"
+    "assets/index-Cd7PrE8r.js",
+    "assets/index-CGNTDjlV.css"
   ],
   "packs": [
     {
       "id": "diagram",
       "files": [
-        "assets/Diagram-CTpWbWgh.js"
+        "assets/Diagram-G_20WomM.js"
       ],
-      "bytes": 10603
+      "bytes": 11446
     },
     {
       "id": "resume",
       "files": [
-        "assets/Resume-DtgxKdPl.js"
+        "assets/Resume-A5Y_z-Xz.js"
       ],
       "bytes": 14525
     },
     {
       "id": "image",
       "files": [
-        "assets/Image-Dx1F2Zd9.js",
-        "assets/AdvancedImage-CVXSAmG3.js",
-        "assets/index-DhJBIwW6.js",
+        "assets/Image-rIi4g9NV.js",
+        "assets/AdvancedImage-C1eMDAqK.js",
+        "assets/index-DxvS1L3s.js",
         "assets/index-DMQTJy3b.js",
-        "assets/Ocr-YN70l5FD.js",
+        "assets/Ocr-aEPBrtNR.js",
         "assets/pdf.worker.min-DQS83IQh.js",
         "assets/pdf.worker.min-FHbmGBN0.mjs",
         "assets/pdf-CPypWGTn.js",
@@ -243,20 +243,20 @@
         "examples/hello.txt",
         "examples/ocr-example.png"
       ],
-      "bytes": 5329224
+      "bytes": 5331453
     },
     {
       "id": "pdf",
       "files": [
-        "assets/Pdf-DdG_a-aI.js",
-        "assets/pdf-pages-CmxZwWmm.js",
+        "assets/Pdf-DWgp3vlr.js",
+        "assets/pdf-pages-CPj39eso.js",
         "assets/index-DMQTJy3b.js",
         "assets/pdf.worker.min-DQS83IQh.js",
         "assets/pdf.worker.min-FHbmGBN0.mjs",
         "assets/pdf-CPypWGTn.js",
-        "assets/index-DhJBIwW6.js",
-        "assets/PdfExtras-D7L5Day8.js",
-        "assets/Ocr-YN70l5FD.js",
+        "assets/index-DxvS1L3s.js",
+        "assets/PdfExtras-BWEPFFH9.js",
+        "assets/Ocr-aEPBrtNR.js",
         "assets/segment.worker-C1H7jnvU.js",
         "pdf-assets/LICENSE",
         "pdf-assets/cmaps/78-EUC-H.bcmap",
@@ -468,8 +468,8 @@
     {
       "id": "video",
       "files": [
-        "assets/Video-D6L4bUkC.js",
-        "assets/Extra-DnuKjIhG.js",
+        "assets/Video-Cq3uW_od.js",
+        "assets/Extra-BW7gJkIq.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js",
         "examples/fixture-1.pdf",
@@ -486,7 +486,7 @@
     {
       "id": "audio",
       "files": [
-        "assets/Audio-D6d8maeH.js",
+        "assets/Audio-CvL1W3f0.js",
         "examples/fixture-1.pdf",
         "examples/fixture-2.pdf",
         "examples/fixture.png",
@@ -501,7 +501,7 @@
     {
       "id": "developer",
       "files": [
-        "assets/Developer-B-fGVQnr.js",
+        "assets/Developer-LQxWO0_X.js",
         "assets/dev-core-CFdsvsXU.js",
         "assets/regex-worker-CJjw6MIG.js"
       ],
@@ -510,7 +510,7 @@
     {
       "id": "everyday",
       "files": [
-        "assets/Everyday-DHuPcjiS.js",
+        "assets/Everyday-3txXl-lV.js",
         "assets/math-BWKIJc4g.js"
       ],
       "bytes": 7724
@@ -518,20 +518,20 @@
     {
       "id": "data",
       "files": [
-        "assets/Data-CIJIz3M0.js",
+        "assets/Data-BgARVC72.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js",
         "assets/math-BWKIJc4g.js",
-        "assets/Extra-DnuKjIhG.js"
+        "assets/Extra-BW7gJkIq.js"
       ],
       "bytes": 27809
     },
     {
       "id": "privacy",
       "files": [
-        "assets/Privacy-ogLONhiR.js",
+        "assets/Privacy-Cj7q9w8-.js",
         "assets/math-BWKIJc4g.js",
-        "assets/Extra-DnuKjIhG.js",
+        "assets/Extra-BW7gJkIq.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js"
       ],
@@ -540,22 +540,22 @@
     {
       "id": "productivity",
       "files": [
-        "assets/Productivity-h5kuAOv0.js"
+        "assets/Productivity-Ds9xb34R.js"
       ],
-      "bytes": 6022
+      "bytes": 15052
     },
     {
       "id": "device",
       "files": [
-        "assets/Device-BdY1Frc5.js"
+        "assets/Device-ClwZrrv1.js"
       ],
       "bytes": 6441
     },
     {
       "id": "files",
       "files": [
-        "assets/Files-DF4JTT5-.js",
-        "assets/index-DhJBIwW6.js",
+        "assets/Files-Wkijpjig.js",
+        "assets/index-DxvS1L3s.js",
         "assets/index-DMQTJy3b.js",
         "examples/fixture-1.pdf",
         "examples/fixture-2.pdf",
@@ -571,7 +571,7 @@
     {
       "id": "qa",
       "files": [
-        "assets/Extra-DnuKjIhG.js",
+        "assets/Extra-BW7gJkIq.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js"
       ],
@@ -580,7 +580,7 @@
     {
       "id": "education",
       "files": [
-        "assets/Extra-DnuKjIhG.js",
+        "assets/Extra-BW7gJkIq.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js"
       ],
@@ -589,7 +589,7 @@
     {
       "id": "writing",
       "files": [
-        "assets/Extra-DnuKjIhG.js",
+        "assets/Extra-BW7gJkIq.js",
         "assets/data-v42TKjbK.js",
         "assets/dev-core-CFdsvsXU.js"
       ],
@@ -598,34 +598,34 @@
     {
       "id": "documents",
       "files": [
-        "assets/Extra-DnuKjIhG.js",
-        "assets/data-v42TKjbK.js",
-        "assets/dev-core-CFdsvsXU.js"
+        "assets/Documents-CeKQaANc.js",
+        "assets/index-DxvS1L3s.js",
+        "assets/index-DMQTJy3b.js"
       ],
-      "bytes": 21405
+      "bytes": 108322
     },
     {
       "id": "models",
       "files": [
-        "assets/Models-BzlsSOSc.js",
-        "assets/AdvancedImage-CVXSAmG3.js",
-        "assets/index-DhJBIwW6.js",
+        "assets/Models-CoBfd56C.js",
+        "assets/AdvancedImage-C1eMDAqK.js",
+        "assets/index-DxvS1L3s.js",
         "assets/index-DMQTJy3b.js",
-        "assets/Ocr-YN70l5FD.js",
+        "assets/Ocr-aEPBrtNR.js",
         "assets/pdf.worker.min-DQS83IQh.js",
         "assets/pdf.worker.min-FHbmGBN0.mjs",
         "assets/pdf-CPypWGTn.js"
       ],
-      "bytes": 1768196
+      "bytes": 1770425
     },
     {
       "id": "workspace",
       "files": [
-        "assets/Workspace-DIpasw0G.js",
-        "assets/index-DhJBIwW6.js",
+        "assets/Workspace-BwKVs8PB.js",
+        "assets/index-DxvS1L3s.js",
         "assets/index-DMQTJy3b.js"
       ],
-      "bytes": 107682
+      "bytes": 114268
     }
   ]
 }

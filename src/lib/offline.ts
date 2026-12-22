@@ -1,3 +1,4 @@
+import {cacheRemoval} from './reset-core.mjs';
 export type Pack={id:string;files:string[];bytes:number};
 export type OfflineManifest={version:string;shell:string[];packs:Pack[]};
 export async function offlineManifest():Promise<OfflineManifest>{const r=await fetch(new URL('offline-manifest.json',document.baseURI));if(!r.ok)throw Error('Offline packs require a production build.');return r.json()}
@@ -5,3 +6,5 @@ const url=(s:string)=>new URL(s,document.baseURI).href;
 export async function packReady(m:OfflineManifest,p:Pack){const cache=await caches.open(m.version);return (await Promise.all(p.files.map(f=>cache.match(url(f))))).every(Boolean)}
 export async function downloadPack(m:OfflineManifest,p:Pack,progress:(n:number)=>void){const c=await caches.open(m.version);for(let i=0;i<p.files.length;i++){const u=url(p.files[i]);if(!await c.match(u)){const r=await fetch(u);if(!r.ok)throw Error('Failed to download '+p.files[i]);await c.put(u,r)}progress(Math.round((i+1)/p.files.length*100))}}
 export async function clearOptional(m:OfflineManifest){const c=await caches.open(m.version),shell=new Set(m.shell.map(url));for(const req of await c.keys())if(!shell.has(req.url))await c.delete(req)}
+export async function clearUnpinned(m:OfflineManifest,pinned:string[]){const c=await caches.open(m.version),keep=m.packs.filter(p=>pinned.includes(p.id)).flatMap(p=>p.files).map(url),entries=(await c.keys()).map(r=>r.url);for(const req of cacheRemoval(entries,m.shell.map(url),keep))await c.delete(req)}
+export async function storageInventory(m:OfflineManifest|null){let shell=0,optional=0,models=0,other=0;const shellUrls=new Set(m?.shell.map(url)||[]);if(!('caches' in window))return {shell,optional,models,other};for(const k of (await caches.keys()).filter(k=>k.startsWith('omnikit-'))){const c=await caches.open(k);for(const r of await c.keys()){const response=await c.match(r);if(!response)continue;const size=(await response.blob()).size;if(k==='omnikit-models-v1'||k==='omnikit-ocr-v1')models+=size;else if(k===m?.version){if(shellUrls.has(r.url))shell+=size;else optional+=size}else other+=size}}return {shell,optional,models,other}}

@@ -23,3 +23,11 @@ Static security headers retain same-origin CSP and permissions policy. Camera/mi
 
 ## Performance and accessibility
 Initial route loads entry and CSS only; large PDF and OCR payloads remain optional. Eight live tabs bound normal UI memory; large inputs still depend on available device RAM. Cached file-list reads are shared across controls. Keyboard search, close controls, skip link, focus outlines, reduced motion and live status are provided. This is not a certified WCAG audit or a measured cross-browser performance benchmark.
+
+## v3.1 UI and storage
+- App route class fit-app fixes its height to the visual viewport for whiteboard and diagram tools, with flexible canvas content and retained chrome. Whiteboard vectors and metadata use existing project-scoped local settings; snapshots are bounded.
+- Document Studio uses project-scoped existing draft keys and adds style/profile keys. Exports use local JSZip and native browser printing.
+- Offline pack selection metadata is global; shared pack dependencies are retained during cleanup. New reset module restricts deletion to OmniKit keys/cache names/database and matching worker scope, requests confirmation, broadcasts a reset-in-progress key and asks the worker to stop caching before removal. No server-side services or new dependencies.
+
+## 3.1.1 scoped resets and saved drafts
+Each transient tool is wrapped by a tool-local reset revision. Changing the revision unmounts only that lazy tool instance; other tabs, saved projects, models and caches remain intact. The shared job context disables resets during jobs. Persistent editors implement their own content operations. Draft libraries use a single project-scoped localStorage record per tool with active ID and saved content; writes are committed before UI state changes, and storage errors are surfaced. Legacy single-draft keys are retained for recovery; document appearance remains a separate per-tool setting and sender profiles a separate project setting. The full website reset covers both the new and legacy keys.

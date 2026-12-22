@@ -1,0 +1,73 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> omnikit@3.1.1 test
+> node --test tests/*.test.mjs
+
+✔ JSON formatting and validation (6.4697ms)
+✔ Unicode Base64 roundtrip and malformed input (1.474964ms)
+✔ JWT decode does not verify signature (5.42545ms)
+✔ SHA-256 known vector (36.232954ms)
+✔ UUID v4 version/variant and uniqueness (28.515201ms)
+✔ URI component roundtrip (0.425414ms)
+✔ Timestamp conversion seconds/ms and invalid date (6.003963ms)
+✔ CSV multiline and escaped fields (7.443378ms)
+✔ CSV rejects invalid rows and duplicate headers (1.617981ms)
+✔ Diff respects duplicate lines and changed text (2.5649ms)
+✔ Regex global matches, empty matches and invalid expressions (1.566975ms)
+✔ Cron UTC weekdays, steps and invalid schedule (3.397934ms)
+✔ Cron leap day and DOM/DOW OR (2.178579ms)
+✔ SQL keeps literals, comments and comparison operators intact (0.892987ms)
+✔ unit conversions with exact benchmarks (6.107025ms)
+✔ loan formula, zero-rate limit, compound growth (1.450368ms)
+✔ color conversion validates input (6.196109ms)
+✔ random integers and bounds (8.828915ms)
+✔ summary statistics (0.935487ms)
+✔ CSV quoting and multiline roundtrip (0.811556ms)
+✔ CSV cleanup and malformed values (1.470416ms)
+✔ PDF selection preserves requested order and duplicates (0.888339ms)
+✔ PDF copy and rotate roundtrip (77.640838ms)
+✔ WAV PCM layout and clipping (2.190624ms)
+✔ speed resampling changes duration (0.72317ms)
+✔ AES-GCM authenticated roundtrip and wrong password (517.34068ms)
+✔ SHA-256 known binary checksum (1.277789ms)
+✔ ZIP compressed archive roundtrip (29.194046ms)
+✔ four templates conditionally order experience and projects (4.491427ms)
+✔ legacy resume migration preserves profile and experience (1.127595ms)
+✔ pagination rejects oversized and excess pages (0.498421ms)
+✔ links reject non-HTTP URL schemes (0.7656ms)
+✔ flood removes connected white background without center (4.771709ms)
+✔ model segmentation returns mask and recognizes contrasting center (3.822017ms)
+✔ batch sizing fit fill stretch (8.37052ms)
+✔ boundary values (0.627262ms)
+✔ IPv4 subnet (1.444457ms)
+✔ pairwise generator covers all combinations (3.08488ms)
+✔ redact and keywords (40.380606ms)
+✔ CSV profiling, pivot and compare (2.108037ms)
+✔ safe Boolean parser (1.200892ms)
+✔ HAR parsing (0.357027ms)
+✔ production offline manifest has exact existing, bounded and selective assets (272.942921ms)
+✔ service worker lifecycle, offline shell and asset routing with simulated CacheStorage (63.431088ms)
+✔ board creation and mutation retains prior saved board (5.274759ms)
+✔ fit mapping keeps full board in both landscape and portrait viewports (37.301107ms)
+✔ zoom and pan round-trip mapping (0.572839ms)
+✔ stroke render uses pen color or white eraser, and dot draws (7.838656ms)
+✔ invoice row parsing and financial arithmetic (2.969635ms)
+✔ document content preserves existing fields, supports five added types and escapes XML (205.865671ms)
+✔ reset requires exact confirmation and limits ownership to OmniKit keys (2.75298ms)
+✔ cache cleanup keeps retained shared pack dependencies and shell (0.288609ms)
+✔ migration preserves initial document and active selection across serialization (11.21496ms)
+✔ new, switch, edit, clear and delete only the active draft (5.161858ms)
+✔ malformed draft libraries rejected and unknown switches ignored (0.449449ms)
+✔ all registered tools have an intentional reset route, persistent types excluded from generic reset (2.998428ms)
+✔ legacy default retains keys while projects isolate data (5.227462ms)
+✔ file chaining checks exact extension and MIME family (0.804913ms)
+✔ tabs preserve order, deduplicate and cap (52.198431ms)
+✔ backup validates version and rejects foreign settings, bad data and invalid project (3.496619ms)
+ℹ tests 60
+ℹ suites 0
+ℹ pass 60
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2605.151113

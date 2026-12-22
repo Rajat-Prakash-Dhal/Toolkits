@@ -1,6 +1,26 @@
-# OmniKit v3.0 — The Workspace Update
+# OmniKit v3.1.1 — Consistent Reset & Drafts
 
-A browser-only utility workspace by Rajat Prakash Dhal. 113 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+A browser-only utility workspace by Rajat Prakash Dhal. 118 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+
+## What's new in 3.1.1
+- Every registered tool has a deliberate reset/clear policy; see [the 118-route audit](RESET_AUDIT.md). Transient tools reset only their own in-memory state. File tools clear files and results and restore settings to defaults. Active shared processing jobs disable the generic reset control until completion.
+- All nine Document Studio editors now have Clear document, New document, Saved documents, Rename and Delete draft. The prior draft is imported on first opening a tool. Appearance settings and sender profiles are shared per their existing scope; clear does not remove them.
+- Resume and diagram editors now have project-local saved draft selectors, new/clear/rename/delete controls. Resume clear preserves the selected template and formatting options. Diagram clear can be undone; switching drafts isolates undo history.
+- Clear controls for QA forms, text utilities, data analysis, notes and flashcard/task entry. Device resets release test resources; recorder reset asks before discarding a recording.
+- The original draft keys remain as migration recovery copies. The new draft-library keys are authoritative. Full website reset removes both; exported and project-captured files are not removed by a tool reset. The draft selector supports up to 50 drafts per tool, subject to browser storage availability.
+- No new backend, dependencies, APIs or model downloads.
+
+## What's new in 3.1
+- Compact shared navigation, collapsible desktop sidebar, collection search/favorites/recent filters and continue-working shortcuts. No offline availability labels in normal tool cards.
+- Whiteboard: viewport-fitting canvas in normal webpage chrome, multiple saved boards, per-project autosaving, pen/eraser, zoom/pan, undo/redo, clear with confirmation, rename/delete and PNG export. Boards are bounded to 50 and 1.7 million serialized characters to keep localStorage use reasonable.
+- Diagram editors: viewport-fitting canvas, compact toolbars, optional properties pane, internal zoom/pan, keyboard handling scoped to visible tool.
+- Document Studio: live document layout, edit/preview/split views, three templates, font, margin and text size choices, reusable sender profiles, editable commercial line items, currency and calculated totals, print/Save PDF, editable DOCX with tables, HTML, Markdown, and plain text. Existing four document drafts retain their legacy keys. Five additional document tools: receipt, certificate, minutes, report and proposal.
+- Image segmentation: larger mask workspace, original-vs-mask slider, zoom, pan and fit, continuous brush strokes, existing models/worker processing and cancel controls preserved.
+- Storage & data: measured project/draft/model/cache sizes, file search and sorting, selective offline downloads, cleanup of unselected cache files, backup shortcut and a confirmed full OmniKit data reset. Offline functionality stays exclusively in Storage & data. Existing v3.0 caches may need to be downloaded again after version activation.
+- Reset: close other tabs and finish processing first, export backup if needed, check acknowledgement and type RESET. Removes owned localStorage/sessionStorage keys, the OmniKit IndexedDB database, OmniKit cache names and the matching service worker. Other websites and ordinary downloaded files remain untouched. App defaults/cache can be recreated when reopening.
+- Single-page editing and scrolling behavior: canvas editors use normal viewport-fit chrome, not browser fullscreen. Their toolbars may scroll horizontally on very narrow windows, properties panes/zoomed drawings scroll internally. Longer forms and documents still scroll when needed. Document Print/Save PDF uses the browser print dialog, not a cloud service.
+
+**Limits:** Document Studio does not yet have arbitrary rich-text editing, editable floating images or digital signatures. Print pagination is browser-controlled; DOCX is a structured editable document, not a pixel-identical PDF. Browser validation of viewport fit, drawing persistence, preview layout, export and reset must be rerun on a machine with Chromium.
 
 ## What's new in 3.0
 - Workspace tab strip: open up to eight tools, switch between them without losing in-memory state, and close individual tools. Open tool IDs persist per project across reloads. Transient inputs and results do not survive a reload; existing saved records do. Device tools are unmounted on switch to release hardware.

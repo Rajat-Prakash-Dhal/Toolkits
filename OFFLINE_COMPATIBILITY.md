@@ -24,3 +24,6 @@ Repeat for installed OCR and segmentation models; verify model deletion prevents
 
 ## Important
 The 19 packs are overlapping resource sets, not one independent cache each. The Ready label means all files present at the moment checked. Clear optional cache removes all non-shell app entries, not model caches or project storage. Pack readiness can change with storage eviction, which this app cannot prevent. An offline model cannot be installed without the initial same-origin asset download.
+
+## v3.1
+Optional offline downloads are visible only in Storage & data. Pack selection preserves shared dependencies during cleanup. A new app build changes the hashed app cache; select and download collections again if needed. A full reset unregisters the matching worker and removes app and model caches; normal app shell caching resumes after reopening online.

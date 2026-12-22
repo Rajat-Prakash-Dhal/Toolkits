@@ -4,7 +4,7 @@ export function download(data: Blob | string | Uint8Array, name:string, type='te
  captureExport(blob,name);const url=URL.createObjectURL(blob), a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
 }
 export function loadLocal<T>(key:string,fallback:T):T{try{return JSON.parse(localStorage.getItem(storageKey(key))||'null')??fallback;}catch{return fallback}}
-export function saveLocal<T>(key:string,value:T){try{localStorage.setItem(storageKey(key),JSON.stringify(value));return true}catch{window.dispatchEvent(new CustomEvent('omnikit-storage-error',{detail:'Browser storage is full or unavailable. Recent changes may not be saved.'}));return false}}
+export function saveLocal<T>(key:string,value:T){try{if((window as any).__omnikitResetting||localStorage.getItem('omnikit:reset-in-progress'))return false;localStorage.setItem(storageKey(key),JSON.stringify(value));return true}catch{window.dispatchEvent(new CustomEvent('omnikit-storage-error',{detail:'Browser storage is full or unavailable. Recent changes may not be saved.'}));return false}}
 export const err=(e:unknown)=>e instanceof Error?e.message:String(e);
 export const num=(v:string,label:string,min=-Infinity,max=Infinity)=>{const x=Number(v);if(!v.trim()||!Number.isFinite(x)||x<min||x>max)throw new Error(label+' is out of range.');return x};
 export const ext=(file:File)=>file.name.replace(/\.[^.]*$/,'');

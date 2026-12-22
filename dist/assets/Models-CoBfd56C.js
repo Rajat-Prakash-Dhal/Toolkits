@@ -1,0 +1,1 @@
+import{j as r}from"./index-Cd7PrE8r.js";import{ModelManager as o}from"./AdvancedImage-C1eMDAqK.js";import{OcrManager as t}from"./Ocr-aEPBrtNR.js";import"./index-DxvS1L3s.js";import"./index-DMQTJy3b.js";import"./pdf.worker.min-DQS83IQh.js";function l({tool:s}){return r.jsxs("div",{className:"stack",children:[r.jsx(o,{}),r.jsx(t,{})]})}export{l as default};
