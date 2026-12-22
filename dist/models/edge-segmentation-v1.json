@@ -1,0 +1,1 @@
+{"id":"edge-segmentation-v1","kind":"logistic-regression","license":"MIT","weights":[-1.6026522478053773,6.217518739829577,-1.2310826661772285,0.6265024137880988],"training":"Original synthetic RGB distance, edge distance, center prior; not a semantic subject model"}

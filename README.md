@@ -1,6 +1,6 @@
-# OmniKit v1.0
+# OmniKit v1.1
 
-A browser-only utility workspace by Rajat Prakash Dhal. 78 tools across 13 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
+A browser-only utility workspace by Rajat Prakash Dhal. 113 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
 
 ## Start locally (macOS, Linux, Windows)
 
@@ -32,7 +32,7 @@ Visit http://localhost:8080. Do not open index.html by double-clicking; modules 
 | Collection | Tools |
 |---|---|
 | Diagram Studio (5) | Flowchart, mind map, org chart, UML class diagram, ER diagram |
-| Resume Studio (1) | Local resume builder, 3 layouts, editable sections, print/save PDF |
+| Resume Studio (1) | Local resume builder, 4 templates, measured A4 pagination, print/save PDF |
 | Image Studio (8) | Compress, resize, crop, convert (PNG/JPEG/WebP), adjustments, watermark, palette, metadata removal |
 | PDF Studio (8) | Merge, extract, reorder/delete, rotate, images to PDF, PDF to PNG ZIP, text extract, raster compression |
 | Video Studio (6) | Compress, trim, center crop, convert, frame extraction, remove sound |
@@ -44,6 +44,35 @@ Visit http://localhost:8080. Do not open index.html by double-clicking; modules 
 | Productivity (4) | Local notes, tasks, focus timer, whiteboard |
 | Device (6) | Keyboard, mouse, solid-color screen, webcam, microphone, screen recorder |
 | Files (4) | ZIP create, ZIP extract, batch rename, basic file inspection |
+
+## v1.1 additions
+
+The original 78 routes are retained. Resume Studio was replaced with the new four-template editor; the other original category implementations remain available.
+
+| Collection | New entries |
+|---|---|
+| Image | Background remover, background blur, batch pixel resizer, image OCR |
+| PDF | No AI / Local AI text extraction, numbering, watermark, metadata |
+| QA & IT Support | Test case, defect report, incident report, synthetic data, boundary values, pairwise, IPv4 subnet, chmod, HAR |
+| Document Studio | Invoice, quotation, cover letter, letter (structured text/Markdown output) |
+| Education | Truth table, typing test, flashcards |
+| Writing | Keyword extraction, extractive summary, readability |
+| Data | CSV profiling, comparison, pivot, anonymization, JSON path exploration |
+| Privacy | Pattern-based text PII redaction |
+| Video | SRT subtitle timing shift |
+| Local AI | Central model management |
+
+### Four resume templates
+ATS Fresher and Professional use the provided single-column reference, with a justified profile only for the professional version. The two supplied ATS reference files were byte-identical, so both use the same common visual styling. Hand-in Fresher and Professional use the dark sidebar, a circular portrait, education and skills in the sidebar, timeline entries and achievements instead of references. No separate bottom contact link section. Fresher experience appears above projects if enabled; professional projects appear below experience if enabled. Contact and project links use add/remove controls and safe HTTP(S) anchors. Existing v1.0 resume data is migrated on first use and retained separately under the earlier storage key. 
+
+The live A4 capacity checker measures rendered block heights at the selected font density. Content is paginated at entry/section boundaries; it never silently shrinks text. Very long indivisible sections and a long hand-in sidebar require shortening even when two pages are allowed. A photo is mandatory for hand-in export. Second hand-in page repeats the name/title sidebar rather than repeating all contact/education content. Print using A4, 100% scale, headers/footers off; enable background graphics if needed. The preview checks page limits, but exact PDF print behavior is browser-specific. ATS parsing is not certified. 
+
+### Local models
+- Segmentation: an original synthetic-trained logistic regression classifier (267 bytes), MIT license, in a dedicated worker. It learns RGB distance to sampled background plus edge/center features. It works best for contrasting objects and uniform backgrounds; it is NOT a deep semantic person, hair or animal model. No AI is the default; color, connected background and manual brushes remain available. Brush and undo/redo refine the mask. Background blur/composite and image export use Canvas.
+- OCR: locally bundled Tesseract.js 7.0.0 and Tesseract.js-core 7.0.0 (Apache-2.0), English tessdata_fast trained data supplied by the installed Debian tessdata package (Apache-2.0). About 5 MB download (assets include runtime, worker, WASM, compressed weights). Native WASM/CPU execution. Text extraction from images and rendered PDF pages; no network processing. PDF selectable-text mode requires no OCR model.
+- Both assets are served from the site's own static files. No model is fetched until explicitly selected. The central Local AI Manager can install, show status, and delete each model. Browser CacheStorage stores downloaded model assets; the production service worker intercepts the OCR static asset requests. Allow one refresh if service worker activation is pending. Production is required for offline OCR; Vite dev may fetch the already authorized local static files again. Do not use file://.
+- License files and provenance: public/models/LICENSE.txt, public/models/eng-LICENSE.txt, public/models/APACHE-2.0.txt, public/ocr/LICENSE and bundle license notices. Original segmentation training script is scripts/train-local-model.mjs (deterministic synthetic data); no third-party training assets or weights. See MODEL_VALIDATION.md.
+- The full proposed catalog of AI tools is intentionally not shipped. No ONNX/WebGPU neural super-resolution, GrabCut, complex generative inpainting, general-purpose language model, speech transcription, video AI, or advanced neural denoising. Unvalidated modes are not exposed. Model results are estimates; verify before relying on them.
 
 ## Architecture and privacy
 
@@ -76,19 +105,19 @@ OmniKit never invokes Pulse or uses its Worker, databases or schedules. This des
 ## Scope and browser limitations
 
 - Design is original, not an exact draw.io clone. Diagram editors share a bounded, lightweight SVG canvas with shapes, labels, connectors, dragging, auto-layout, undo/redo, project import/export and SVG/PNG output. No real-time collaboration, arbitrary plugin support, or native draw.io import. PNG export is scaled down if needed.
-- Resume editor uses the browser print/save PDF dialog. No DOCX export or ATS guarantee.
-- PDF compression rasterizes pages and may increase size on already optimized PDFs; it removes selectable text and other interactive semantics. PDF text extraction is for selectable text, not OCR. Encrypted/DRM documents may be unsupported. PDF-lib may not preserve every advanced document feature.
+- Resume editor uses the browser print/save PDF dialog. No DOCX export or ATS guarantee. The resume has four fixed template variants.
+- PDF compression rasterizes pages and may increase size on already optimized PDFs; it removes selectable text and other interactive semantics. The original PDF text tool extracts selectable text. The separate PDF text / OCR utility recognizes scanned English text but does not create a searchable PDF. Encrypted/DRM documents may be unsupported. PDF-lib may not preserve every advanced document feature.
 - Video conversion is real-time browser-native encoding, not FFmpeg. Input decoding and output formats depend on the browser. MP4 is offered only where supported. Max input size 150 MB and selected output interval up to 180 seconds; compression results vary, and keeping audio depends on supported browser capabilities. Cropping is central aspect-ratio crop. 
 - Audio outputs PCM WAV (can be larger than compressed source). Speed changes pitch. Unsupported codecs and DRM cannot be decoded.
 - Device checks do not diagnose hardware faults and require explicit permissions for capture; screen recording duration is capped at about 3 minutes or 150 MiB. Browser/OS support varies. Test device hardware manually on the target browser.
 - Large projects/files may be constrained by RAM, browser canvas, local storage and browser codec limits. CSV stats are descriptive, and financial calculators use simplified formulas.
 - JWT decoder does not validate signatures, basic SQL formatting is not a full SQL parser, and cron preview uses UTC. File encryption requires remembering the password; there is no recovery service.
-- No OCR, cloud sync, AI tools, accounts, remote URL fetch tools, server-side antivirus, universal media codecs or external processing APIs.
+- No cloud sync, accounts, remote URL fetch tools, server-side antivirus, universal media codecs or external processing APIs. Local OCR and limited learned segmentation are now available; other AI modes are not yet included.
 
 ## Source map
 
 - `src/App.tsx` — shell, route handling, search, navigation and preferences
-- `src/lib/registry.ts` — all 78 tool routes
+- `src/lib/registry.ts` — all 113 tool routes
 - `src/tools/` — lazy-loaded tool collections
 - `src/lib/` — core functions, media helpers and worker
 - `public/pdf-assets/` — bundled PDF.js assets and licensing

@@ -1,4 +1,4 @@
-import {Workflow, FileUser, Image, FileText, Film, AudioLines, Code2, Calculator, ChartNoAxesCombined, ShieldCheck, ListTodo, Monitor, FolderArchive} from 'lucide-react';
+import {Workflow, FileUser, Image, FileText, Film, AudioLines, Code2, Calculator, ChartNoAxesCombined, ShieldCheck, ListTodo, Monitor, FolderArchive,ClipboardCheck,BookOpen,PenLine,Cpu} from 'lucide-react';
 export const categories=[
  {id:'diagram',name:'Diagram Studio',description:'Create visual diagrams and connected ideas.',icon:Workflow,color:'violet'},
  {id:'resume',name:'Resume Studio',description:'Build a professional, exportable resume.',icon:FileUser,color:'blue'},
@@ -13,6 +13,11 @@ export const categories=[
  {id:'productivity',name:'Productivity',description:'Plan, focus and organize your work.',icon:ListTodo,color:'violet'},
  {id:'device',name:'Device Tools',description:'Test hardware and record locally.',icon:Monitor,color:'orange'},
  {id:'files',name:'File Tools',description:'Create archives, rename and inspect files.',icon:FolderArchive,color:'blue'},
+ {id:'qa',name:'QA & IT Support',description:'Testing, troubleshooting and incident documentation.',icon:ClipboardCheck,color:'green'},
+ {id:'documents',name:'Document Studio',description:'Generate structured business documents.',icon:PenLine,color:'blue'},
+ {id:'education',name:'Education Studio',description:'Practice and explore learning tools.',icon:BookOpen,color:'violet'},
+ {id:'writing',name:'Writing Studio',description:'Analyze and transform text locally.',icon:PenLine,color:'pink'},
+ {id:'models',name:'Local AI',description:'Manage optional on-device models.',icon:Cpu,color:'teal'},
 ] as const;
 export type CategoryId=typeof categories[number]['id'];
 export type Tool={id:string;name:string;description:string;category:CategoryId};
@@ -30,6 +35,16 @@ export const tools:Tool[]=[
  ...group('privacy',[['encrypt','File encryption','Encrypt or decrypt files with password-protected AES-GCM.'],['password','Password generator','Generate strong random passwords locally.'],['checksum','File checksum','Calculate SHA-256 or SHA-512 checksums.']]),
  ...group('productivity',[['notes','Notes','Maintain a local, editable notebook.'],['tasks','Task planner','Organize tasks and mark them complete.'],['timer','Focus timer','Run focus sessions with start, pause and reset.'],['whiteboard','Whiteboard','Draw freehand and export your work.']]),
  ...group('device',[['keyboard','Keyboard tester','Inspect pressed keys and key codes.'],['mouse','Mouse tester','Test clicks and movement.'],['screen','Screen tester','Show solid colors and detect display issues.'],['camera','Webcam tester','Preview your camera with explicit permission.'],['mic','Microphone tester','Visualize live input volume.'],['recorder','Screen recorder','Record a shared screen locally.']]),
- ...group('files',[['zip-create','ZIP creator','Compress multiple files into a ZIP archive.'],['zip-extract','ZIP extractor','Inspect and extract individual archive entries.'],['rename','Batch rename','Rename local files and export a ZIP.'],['file-info','File inspector','Inspect basic file metadata and byte signature.']])
+ ...group('files',[['zip-create','ZIP creator','Compress multiple files into a ZIP archive.'],['zip-extract','ZIP extractor','Inspect and extract individual archive entries.'],['rename','Batch rename','Rename local files and export a ZIP.'],['file-info','File inspector','Inspect basic file metadata and byte signature.']]),
+ ...group('image',[['background-remove','Background remover','Color, flood-fill, manual or lightweight learned segmentation.'],['background-blur','Background blur','Blur backgrounds with a manually refined mask.'],['batch-resize','Batch pixel resizer','Resize by pixels or percentage and export ZIP.'],['image-ocr','Image to text (OCR)','Recognize English text using local WASM.']]),
+ ...group('pdf',[['pdf-ocr','PDF text / OCR','Extract embedded or scanned English text.'],['pdf-number','PDF page numbering','Add page numbers to selected pages.'],['pdf-watermark','PDF watermark','Add diagonal text watermark.'],['pdf-metadata','PDF metadata editor','Change document title, author and subject.']]),
+ ...group('qa',[['test-case','Test case builder','Build a structured test case.'],['bug-report','Bug report builder','Record steps, severity, and expected versus actual results.'],['incident-report','Incident report builder','Record impact, root cause and follow-up.'],['test-data','Test data generator','Generate synthetic CSV test records.'],['boundary-values','Boundary value generator','Produce boundary and interior test values.'],['pairwise','Pairwise test generator','Cover every pair of parameter values.'],['subnet','IPv4 subnet calculator','Compute subnet, mask and usable hosts.'],['chmod','Unix permission calculator','Convert octal permissions to symbolic form.'],['har-analyzer','HAR analyzer','Summarize imported HAR entries.']]),
+ ...group('documents',[['invoice','Invoice builder','Calculate line items and tax; export Markdown.'],['quotation','Quotation builder','Generate a quote with totals.'],['cover-letter','Cover letter builder','Compose a structured cover letter.'],['letter-builder','Letter builder','Create a structured letter.']]),
+ ...group('education',[['truth-table','Truth table generator','Evaluate Boolean expressions.'],['typing-test','Typing speed test','Measure typing speed and accuracy.'],['flashcards','Flashcards','Create and review local flashcards.']]),
+ ...group('writing',[['keyword-extract','Keyword extractor','Rank words by frequency.'],['text-summary','Extractive summarizer','Select important sentences without AI.'],['readability','Readability analyzer','Estimate English reading ease.']]),
+ ...group('data',[['csv-profile','CSV profiler','Inspect missing values, uniqueness and types.'],['csv-compare','CSV comparison','Compare row multisets.'],['csv-pivot','CSV pivot table','Group and aggregate CSV data.'],['csv-anonymize','CSV anonymizer','Redact selected columns.'],['json-tree','JSON path explorer','Show nested values with paths.']]),
+ ...group('privacy',[['pii-redactor','Text PII redactor','Mask common email, phone, ID and IP patterns.']]),
+ ...group('video',[['srt-shift','Subtitle synchronizer','Shift SRT timestamps.']]),
+ ...group('models',[['local-models','Local AI Manager','Download, inspect and remove optional model assets.']])
 ];
 export const toolById=(id:string)=>tools.find(t=>t.id===id);

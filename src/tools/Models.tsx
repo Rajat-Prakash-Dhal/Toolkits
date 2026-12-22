@@ -1,0 +1,1 @@
+import {Tool} from '../lib/registry';import {ModelManager} from './AdvancedImage';import {OcrManager} from './Ocr';export default function Models({tool}:{tool:Tool}){return <div className="stack"><ModelManager/><OcrManager/></div>}

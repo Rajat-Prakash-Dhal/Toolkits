@@ -1,35 +1,28 @@
-# OmniKit v1.0 — Verification report
+# OmniKit v1.1 — verification results
 
 ## Automated verification
-- `npm test`: 28 tests, all passed (see tests/).
-- Covers developer data transformations, hashes, dates/cron, CSV parsing, statistical calculations, password encryption/decryption, WAV encoding, ZIP and PDF engine operations.
-- `npm run build`: TypeScript check, Vite production compilation, service-worker generation and static file size validation.
-- The source archive includes the production build.
+- Original source: exact saved v1.0 archive SHA-256 dcd1102e84cbf8152cbe8be226dec7ace8b2a404629e902d1632ae9f828be5ec.
+- Verified retained registry: original 78 IDs, 113 total, zero missing. 18 collections.
+- Node test suite: 42 passed, 0 failed (28 original + 14 new).
+- New automated tests cover four resume variants and ordering, legacy migration, page limits, safe links, connected background masks, learned mask, resize fit/fill/stretch, boundary values, subnet calculation, pairwise coverage, redaction/keywords, CSV transformations, Boolean parsing, HAR summary.
+- TypeScript validation, Vite production build, static per-asset size validation: passed.
+- Fresh registry npm install not exercised in restricted environment. Prebuilt production dist is included.
 
-## Browser smoke checks — local Chromium preview
-These are actual checks, not claims of complete end-to-end coverage across every tool or browser.
-
-| Check | Observed result |
+## Browser smoke checks, local Chromium
+| Flow | Observed |
 |---|---|
-| Dashboard/category navigation | 78 registered tools, functional categories |
-| Diagram editor | Edited node, created connector (3 connectors), auto-layout |
-| Resume builder | Edited name, live preview updated |
-| JSON formatter | Formatted JSON |
-| Regex tester | Worker returned a match |
-| Unit converter | 100 m = 0.1 km |
-| CSV cleaner | Deduplicated 5 rows to 4 |
-| Password generator | 24-character password produced |
-| Image compression | Real PNG 412.8 KB to WebP 45.7 KB, 480×320 |
-| PDF merge | Generated PDF, 1.5 KB |
-| PDF to text | Extracted text, 58 B |
-| PDF raster compression | 2-page fixture processed, 7.3 KB (larger than originals; compression not guaranteed) |
-| PDF to image archive | Generated 12.1 KB ZIP |
-| Audio trimming | 1.5-second output, 129.2 KB WAV |
-| Video compressor | Processed bundled video to 41.6 KB, 320×240 |
-| ZIP tools | Created archive and displayed extracted archive entry |
-| Notes | Edited and persisted through route navigation |
+| Dashboard | 113 tools, 18 collections |
+| ATS professional | Rendered profile text with computed text-align: justify; Projects below Work Experience |
+| Hand-in fresher | Required-photo error and export disabled before photo |
+| Resume overflow | Lengthy summary generated overflow error; export disabled |
+| Optional two pages | Rendered 2 measured A4 preview pages with long content; reverting to 1 page raised overflow error and disabled export |
+| Conventional background mask | Example PNG processed, 33 ms |
+| Local AI background mask | Downloaded original model, mask generated, 71 ms |
+| Pairwise | 6 output rows across 3 sample parameters |
+| PDF numbering | Produced 1.6 KB PDF |
+| OCR | Asset download succeeded; recognized exact fixture text: OMNIKIT LOCAL OCR / Browser only 12345 |
+| PDF selectable text | Output both pages from fixture |
+| PDF Local AI OCR | Output both rendered pages from fixture |
+| Model deletion | Both managers reported Not installed after delete |
 
-The browser sample checks preceded final small accessibility/export-size/recording-limit source adjustments; TypeScript and build checks were rerun after those adjustments. The entire 78-tool set was not independently exercised end-to-end. Real webcam/mic/screen capture permissions, production-host headers, offline cache behavior, Safari/Firefox, large files, and real-device testing were not exercised here. No Cloudflare deployment or usage measurement was performed. Fresh npm registry installation could not be verified in the network-restricted environment.
-
-## Reproduce
-Run npm install, npm test, npm run build, npm run preview, then use bundled example buttons or local test fixtures in public/examples. Review README for capabilities and deployment.
+Actual browser preview was production build. Final small cancellation/dev compatibility changes were checked by TypeScript/build and Node tests, not retested via browser. The optional Playwright script illustrates repeatable browser verification, but the local Chromium binary in this execution environment was absent and that script could not run here; actual browser checks used the managed Chromium preview. PDF printing/physical output, full hand-in photo upload workflow, every original/new tool end-to-end, complete offline behavior, camera/microphone access, device hardware, Safari/Firefox, large data and Cloudflare live hosting have not been validated. No deployment or external account changes were performed.
