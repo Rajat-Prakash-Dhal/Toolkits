@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.1.3 — GitHub & Search Discoverability
+
+- Accessible GitHub repository link beside the theme toggle.
+- Build generates 118 tool-specific HTML entry points and a crawlable home directory, with canonical URLs, titles, descriptions, structured data and sitemap.
+- Real HTML anchors preserve in-workspace navigation on ordinary clicks; direct links open the corresponding tool.
+- Service worker uses the repository root and handles direct tool routes and cached navigation without serving the wrong home HTML.
+- Added SEO, routing and offline-navigation regression tests. Google Search Console setup documented.
+
 ## 3.1.2 — Workspace Backup & Restore
 
 - Direct restore on the Storage & data overview, next to export.
