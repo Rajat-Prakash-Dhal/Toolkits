@@ -6,7 +6,7 @@ if(base.protocol!=='https:'||!base.pathname.endsWith('/')||base.search||base.has
 const site=base.href;
 const repo='https://github.com/Rajat-Prakash-Dhal/Toolkits';
 const title='ToolKits — Free Online Tools | PDF, Image, Resume & More';
-const description='Free browser-based tools for PDF, image conversion, resume building, flowcharts, video, audio, coding and productivity. No account or file uploads.';
+const description='Free online tools for PDFs, images, resumes, diagrams, video, audio, development and productivity. Process files in your browser without accounts, uploads or subscriptions.';
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const json=s=>JSON.stringify(s).replace(/</g,'\\u003c');
 const url=id=>new URL(id?'tools/'+id+'.html':'./',site).href;
