@@ -1,4 +1,4 @@
-# Model validation — OmniKit v1.1
+# Model validation — ToolKits v1.1
 
 ## Local segmentation (edge-segmentation-v1)
 - Model: original logistic regression, trained with deterministic synthetic feature examples, MIT.
@@ -14,7 +14,7 @@
 - Original trained data gzip-compressed without modifying data. SHA-256 of bundled gzip: 4c2eca50c078bff5714711eec96f229a5ee4d1eeae063bb67409a0e214d6e376.
 - WASM SHA-256: 66b17df6e20c5329a17ffa9c202a47eaa3e32500b253d4c7f38e7f2bc01457c3.
 - About 5 MB explicit model/runtime download. No remote inference. CPU/WASM worker; browser secure origin and CacheStorage required. No GPU requirement.
-- Browser verification: installed assets via manager, opened image OCR, text output exactly "OMNIKIT LOCAL OCR" and "Browser only 12345" from bundled synthetic fixture. PDF extraction returned both pages using embedded text and rendered-page OCR. Both model caches were deleted via manager and showed Not installed.
+- Browser verification: installed assets via manager, opened image OCR, text output exactly "ToolKits LOCAL OCR" and "Browser only 12345" from bundled synthetic fixture. PDF extraction returned both pages using embedded text and rendered-page OCR. Both model caches were deleted via manager and showed Not installed.
 - Production Chromium verified. Safari/Firefox, offline revisit, physical devices, large documents, real-world OCR accuracy and model cancellation after the last code adjustment have not been independently tested. OCR accepts only English model. No handwriting accuracy promise.
 
 No claim of universal browser support. Model license checks above are based on local installed package metadata and accompanying license/copyright files, not an independent legal audit.

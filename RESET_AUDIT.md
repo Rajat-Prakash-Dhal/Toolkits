@@ -1,4 +1,4 @@
-# OmniKit 3.1.1 reset inventory
+# ToolKits 3.1.1 reset inventory
 
 Source-level audit of all 118 registered tool routes. This is not a claim that each route was exercised in a real browser. File resets clear transient files, results and settings, not previously exported or project-captured files. Reset restores defaults; explicit Clear removes editable content. Collection and model data is not erased by a generic reset.
 

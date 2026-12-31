@@ -1,6 +1,6 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> omnikit@3.0.0 test
+> ToolKits@3.0.0 test
 > node --test tests/*.test.mjs
 
 ✔ JSON formatting and validation (2.315192ms)

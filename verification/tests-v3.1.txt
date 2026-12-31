@@ -1,6 +1,6 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> omnikit@3.1.0 test
+> ToolKits@3.1.0 test
 > node --test tests/*.test.mjs
 
 ✔ JSON formatting and validation (3.712031ms)
@@ -53,7 +53,7 @@ npm warn Unknown env config "http-proxy". This will stop working in the next maj
 ✔ stroke render uses pen color or white eraser, and dot draws (0.56241ms)
 ✔ invoice row parsing and financial arithmetic (1.641595ms)
 ✔ document content preserves existing fields, supports five added types and escapes XML (176.306249ms)
-✔ reset requires exact confirmation and limits ownership to OmniKit keys (0.355784ms)
+✔ reset requires exact confirmation and limits ownership to ToolKits keys (0.355784ms)
 ✔ cache cleanup keeps retained shared pack dependencies and shell (0.936528ms)
 ✔ legacy default retains keys while projects isolate data (2.444995ms)
 ✔ file chaining checks exact extension and MIME family (0.565015ms)

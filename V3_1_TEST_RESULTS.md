@@ -1,7 +1,7 @@
-# OmniKit v3.1 verification
+# ToolKits v3.1 verification
 
 ## Verified locally
-- Input foundation: prior OmniKit v3.0 source in the existing project workspace, retained separately unchanged.
+- Input foundation: prior ToolKits v3.0 source in the existing project workspace, retained separately unchanged.
 - Registry integrity: 113/113 prior tool IDs retained; 5 new document IDs; 118 tools, 18 collections. See verification/registry-integrity.txt.
 - Production build: TypeScript validation, Vite, offline manifest generation and static asset size guard passed (258 files, 19 offline packs). Build evidence: verification/build-v3.1.txt.
 - 56/56 Node tests passed, including 48 existing regression checks and 8 added tests for whiteboard retention, coordinate transforms, stroke modes, invoice math, document XML and input escaping, reset ownership/confirmation, and cache retention. Test evidence: verification/tests-v3.1.txt.
@@ -26,4 +26,4 @@ npx playwright install chromium
 node tests/v31-browser.mjs
 ```
 
-Existing browser scripts are also included. Do not test the destructive reset on a profile with actual OmniKit data without first backing it up.
+Existing browser scripts are also included. Do not test the destructive reset on a profile with actual ToolKits data without first backing it up.

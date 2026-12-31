@@ -1,4 +1,4 @@
-# OmniKit v1.1 — verification results
+# ToolKits v1.1 — verification results
 
 ## Automated verification
 - Original source: exact saved v1.0 archive SHA-256 dcd1102e84cbf8152cbe8be226dec7ace8b2a404629e902d1632ae9f828be5ec.
@@ -20,7 +20,7 @@
 | Local AI background mask | Downloaded original model, mask generated, 71 ms |
 | Pairwise | 6 output rows across 3 sample parameters |
 | PDF numbering | Produced 1.6 KB PDF |
-| OCR | Asset download succeeded; recognized exact fixture text: OMNIKIT LOCAL OCR / Browser only 12345 |
+| OCR | Asset download succeeded; recognized exact fixture text: ToolKits LOCAL OCR / Browser only 12345 |
 | PDF selectable text | Output both pages from fixture |
 | PDF Local AI OCR | Output both rendered pages from fixture |
 | Model deletion | Both managers reported Not installed after delete |

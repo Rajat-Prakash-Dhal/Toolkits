@@ -1,4 +1,4 @@
-# OmniKit 3.1.2 verification
+# ToolKits 3.1.2 verification
 
 - Production TypeScript check and Vite build: PASS (see verification/build-v3.1.2.txt).
 - Node regression suite: 64 passed, 0 failed, 0 skipped. Includes all 60 prior tests and four new tests for backup preview counts, legacy format, invalid backup rejection, and restore gating.

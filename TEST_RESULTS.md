@@ -1,4 +1,4 @@
-# OmniKit 3.1.3 verification
+# ToolKits 3.1.3 verification
 
 - TypeScript and production build: PASS. Generates 119 indexable HTML pages (home plus 118 real tools), 19 optional offline collections and a sitemap. No dependency changes.
 - Node regression suite: 67 passed, 0 failed, 0 skipped. Includes all 64 prior tests and three new tests for accessible/crawlable links, generated canonical/sitemap coverage and service worker route handling under a GitHub Pages project subpath.

@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {summarizeBackup,canRestoreBackup,BACKUP_MAX_BYTES,validateBackup} from '../src/lib/workspace-core.mjs';
 const backup={version:3,settings:{
- 'omnikit:workspace-v3':JSON.stringify({projects:[{id:'default',name:'Personal',capture:false},{id:'p2',name:'Second',capture:true}]}),
- 'omnikit:active-project':'"p2"',
- 'omnikit:project:p2:doc-library:invoice':JSON.stringify({active:'d1',drafts:[{id:'d1',name:'Invoice',content:{'Invoice number':'A-1'}}]})
+ 'ToolKits:workspace-v3':JSON.stringify({projects:[{id:'default',name:'Personal',capture:false},{id:'p2',name:'Second',capture:true}]}),
+ 'ToolKits:active-project':'"p2"',
+ 'ToolKits:project:p2:doc-library:invoice':JSON.stringify({active:'d1',drafts:[{id:'d1',name:'Invoice',content:{'Invoice number':'A-1'}}]})
 },assets:[{id:'f1',project:'p2',name:'test.txt',type:'text/plain',source:'import',created:1,data:'aGVsbG8='}]};
 test('backup preview counts all projects, stored files and saved draft records without mutating payload',()=>{
  const original=structuredClone(backup);
@@ -14,10 +14,10 @@ test('backup preview counts all projects, stored files and saved draft records w
  assert.equal(Buffer.from(backup.assets[0].data,'base64').toString(),'hello');
 });
 test('backup preview supports legacy v3 workspace without a project manifest',()=>{
- assert.deepEqual(summarizeBackup({version:3,settings:{'omnikit:notes':'[]'},assets:[]}),{projects:1,files:0,settings:1});
+ assert.deepEqual(summarizeBackup({version:3,settings:{'ToolKits:notes':'[]'},assets:[]}),{projects:1,files:0,settings:1});
 });
 test('invalid backup cannot produce validated preview',()=>{
- for(const bad of [null,{...backup,version:2},{...backup,settings:{'foreign:key':'0'}},{...backup,assets:[backup.assets[0],backup.assets[0]]},{...backup,assets:[{...backup.assets[0],data:'???'}]},{...backup,assets:[{...backup.assets[0],data:'a=bc'}]},{...backup,settings:{'omnikit:reset-in-progress':'1'}},{...backup,settings:{'omnikit:notes':'bad JSON'}}]){
+ for(const bad of [null,{...backup,version:2},{...backup,settings:{'foreign:key':'0'}},{...backup,assets:[backup.assets[0],backup.assets[0]]},{...backup,assets:[{...backup.assets[0],data:'???'}]},{...backup,assets:[{...backup.assets[0],data:'a=bc'}]},{...backup,settings:{'ToolKits:reset-in-progress':'1'}},{...backup,settings:{'ToolKits:notes':'bad JSON'}}]){
   assert.throws(()=>summarizeBackup(bad));
  }
 });

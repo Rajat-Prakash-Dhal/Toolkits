@@ -1,8 +1,8 @@
-# OmniKit
+# ToolKits
 
 A free, privacy-focused browser-based workspace with 118 utilities for everyday tasks, developers, students and professionals.
 
-**[Launch OmniKit](https://rajat-prakash-dhal.github.io/Toolkits/)**
+**[Launch ToolKits](https://rajat-prakash-dhal.github.io/Toolkits/)**
 
 ## Features
 

@@ -5,20 +5,21 @@ import vm from 'node:vm';
 import {tools} from '../src/lib/registry.ts';
 const root=new URL('../dist/',import.meta.url);
 const read=f=>fs.readFileSync(new URL(f,root),'utf8');
-const has=fs.existsSync(new URL('sitemap.xml',root));
+const has=fs.existsSync(new URL('sitemap.txt',root));
 const app=fs.readFileSync(new URL('../src/App.tsx',import.meta.url),'utf8');
 test('header provides accessible GitHub link and tool links support SPA and direct navigation',()=>{
  assert.match(app,/href="https:\/\/github\.com\/Rajat-Prakash-Dhal\/Toolkits" target="_blank" rel="noopener noreferrer"/);
- assert.match(app,/aria-label="OmniKit on GitHub/);
+ assert.match(app,/aria-label="ToolKits on GitHub/);
  assert.match(app,/className="card-open" href=\{'.\/tools\/'\+t.id\+'\.html'\}/);
  assert.match(app,/document\.documentElement\.dataset\.toolRoute/);
 });
 test('all 118 real tool pages have unique canonical links and content; homepage links include every page',{skip:!has},()=>{
- const home=read('index.html'),sitemap=read('sitemap.xml');
+ const home=read('index.html'),sitemap=read('sitemap.txt').trim().split(/\r?\n/);
  const base=home.match(/rel="canonical" href="([^"]+)"/)[1];
- assert.equal((sitemap.match(/<loc>/g)||[]).length,tools.length+1);
- assert.ok(sitemap.includes('<loc>'+base+'</loc>'));
- assert.match(home,/<h1>OmniKit — Free online browser tools<\/h1>/);
+ assert.equal(sitemap.length,tools.length+1);
+assert.equal(new Set(sitemap).size,sitemap.length);
+ assert.ok(sitemap.includes(base));
+ assert.match(home,/<h1>ToolKits — Free online browser tools<\/h1>/);
  assert.match(home,/application\/ld\+json/);
  for(const t of tools){
   const file='tools/'+t.id+'.html',html=read(file),link=new URL(file,base).href;
@@ -26,7 +27,7 @@ test('all 118 real tool pages have unique canonical links and content; homepage 
   assert.ok(html.includes('data-tool-route="'+t.id+'"'),t.id);
   assert.ok(html.includes('<base href="../">'),t.id);
   assert.ok(html.includes('rel="canonical" href="'+link+'"'),t.id);
-  assert.ok(sitemap.includes('<loc>'+link+'</loc>'),t.id);
+  assert.ok(sitemap.includes(link),t.id);
   assert.match(html,/<h1>.+?<\/h1>/);
   assert.match(html,/name="robots" content="index, follow"/);
   const script=html.match(/<script type="module" crossorigin src="([^"]+)"/)[1];

@@ -6,7 +6,7 @@ import {bytes,err} from './lib/common';
 
 export async function exportWorkspaceBackup(){
  const json=await backup(),blob=new Blob([json],{type:'application/json'}),url=URL.createObjectURL(blob),link=document.createElement('a');
- link.href=url;link.download='omnikit-workspace.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ link.href=url;link.download='ToolKits-workspace.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
  return 'Backup saved to your downloads.';
 }
 
@@ -30,7 +30,7 @@ export default function BackupPanel({job}:{job:ReturnType<typeof useJob>}){
  }
  return <Panel title="Workspace backup & restore"><div className="backup-panel">
   <div className="backup-section stack"><h3>Export backup</h3><p className="muted small-text">Download all saved projects, files, documents, drafts and preferences in one JSON file. AI models, cached tool files and unsaved work are not included.</p><Button primary disabled={job.busy||checking} onClick={()=>job.run(exportWorkspaceBackup)}>Export workspace backup</Button></div>
-  <div className="backup-section stack"><h3>Restore backup</h3><p className="muted small-text">Select an OmniKit workspace JSON file from this or another device. Close other OmniKit tabs and finish active processing before restoring.</p><label className="field"><span>Backup file (JSON, up to 140 MB)</span><input ref={picker} type="file" accept=".json,application/json" disabled={job.busy} onChange={e=>void select(e.target.files?.[0]||null)}/></label>
+  <div className="backup-section stack"><h3>Restore backup</h3><p className="muted small-text">Select an ToolKits workspace JSON file from this or another device. Close other ToolKits tabs and finish active processing before restoring.</p><label className="field"><span>Backup file (JSON, up to 140 MB)</span><input ref={picker} type="file" accept=".json,application/json" disabled={job.busy} onChange={e=>void select(e.target.files?.[0]||null)}/></label>
   {file&&<div className="backup-file"><span>{file.name} · {bytes(file.size)}</span><Button disabled={job.busy} onClick={clear}>Clear selection</Button></div>}
   {checking&&<p role="status" className="muted">Checking backup…</p>}
   <Notice error message={error}/>

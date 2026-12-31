@@ -1,11 +1,11 @@
 npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
 
-> omnikit@3.0.0 build
+> ToolKits@3.0.0 build
 > tsc --noEmit && vite build && node scripts/prepare-offline.mjs
 
 vite v6.4.6 building for production...
 transforming...
-[plugin vite:resolve] Module "stream" has been externalized for browser compatibility, imported by "/workspace/scratch/9885a319d396/omnikit/node_modules/jszip/lib/readable-stream-browser.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
+[plugin vite:resolve] Module "stream" has been externalized for browser compatibility, imported by "/workspace/scratch/9885a319d396/ToolKits/node_modules/jszip/lib/readable-stream-browser.js". See https://vite.dev/guide/troubleshooting.html#module-externalized-for-browser-compatibility for more details.
 ✓ 1852 modules transformed.
 rendering chunks...
 computing gzip size...
@@ -44,4 +44,4 @@ dist/assets/index-Dd0p7kkB.js              283.08 kB │ gzip:  87.33 kB
 dist/assets/pdf-pages-CmxZwWmm.js          382.98 kB │ gzip: 163.24 kB
 dist/assets/pdf-CPypWGTn.js                409.99 kB │ gzip: 122.22 kB
 ✓ built in 18.49s
-Static files: 257 Packs: 19 Cache: omnikit-app-v3-edde8ee4caa91683
+Static files: 257 Packs: 19 Cache: ToolKits-app-v3-edde8ee4caa91683

@@ -1,4 +1,4 @@
-# OmniKit v3.1.3 — GitHub & Search Discoverability
+# ToolKits v3.1.3 — GitHub & Search Discoverability
 
 A browser-only utility workspace by Rajat Prakash Dhal. 118 registered tools and utilities across 18 collections, delivered as a React + TypeScript single-page application. Files are processed on the user's device; no accounts, database, application backend, paid API or third-party processing service.
 
@@ -7,7 +7,7 @@ A browser-only utility workspace by Rajat Prakash Dhal. 118 registered tools and
 - Search-friendly static HTML for the home page and all 118 working tools. Individual URLs like `tools/pdf-merge.html` open the real tool in the same workspace, not a placeholder.
 - Unique titles, descriptions, canonical URLs, social metadata, WebApplication structured data, crawlable internal links and a generated 119-URL XML sitemap.
 - Existing hash navigation remains intact; the service worker uses the repository root and caches visited direct tool pages on navigation. First visits to a direct tool URL need a network connection unless already cached.
-- GitHub Pages URL is the default canonical origin. Set `OMNIKIT_SITE_URL` at build time to an HTTPS directory URL ending in / if the domain changes.
+- GitHub Pages URL is the default canonical origin. Set `ToolKits_SITE_URL` at build time to an HTTPS directory URL ending in / if the domain changes.
 - No tracking, external processing, dependencies or backend.
 
 ## GitHub Pages and Google Search
@@ -23,9 +23,9 @@ A sitemap is a discovery hint, not a guarantee of indexing or ranking. GitHub pr
 
 ## What's new in 3.1.2
 - Open **Storage & data → Overview → Workspace backup & restore** to export or restore in one place. The same shared controls remain available under **Projects & files**.
-- Export saves `omnikit-workspace.json` directly to your device, including saved files, project records, drafts and preferences, without capturing the backup itself as a project asset.
+- Export saves `ToolKits-workspace.json` directly to your device, including saved files, project records, drafts and preferences, without capturing the backup itself as a project asset.
 - Select a JSON backup, inspect the validated project/file/record counts, then explicitly confirm replacement of the current workspace. Invalid backups are rejected before restore; changing or clearing the selected file resets confirmation.
-- Restore replaces rather than merges data, reloads the current page, and leaves downloaded models and cache files alone. The v3 backup schema and all previous tools remain unchanged. Backups are unencrypted; keep them private, and finish processing/close other OmniKit tabs before restoring.
+- Restore replaces rather than merges data, reloads the current page, and leaves downloaded models and cache files alone. The v3 backup schema and all previous tools remain unchanged. Backups are unencrypted; keep them private, and finish processing/close other ToolKits tabs before restoring.
 - Restore is limited to a 140 MB selected file and the existing backup format validation limits. No new dependencies, backend or network services.
 
 ## What's new in 3.1.1
@@ -42,8 +42,8 @@ A sitemap is a discovery hint, not a guarantee of indexing or ranking. GitHub pr
 - Diagram editors: viewport-fitting canvas, compact toolbars, optional properties pane, internal zoom/pan, keyboard handling scoped to visible tool.
 - Document Studio: live document layout, edit/preview/split views, three templates, font, margin and text size choices, reusable sender profiles, editable commercial line items, currency and calculated totals, print/Save PDF, editable DOCX with tables, HTML, Markdown, and plain text. Existing four document drafts retain their legacy keys. Five additional document tools: receipt, certificate, minutes, report and proposal.
 - Image segmentation: larger mask workspace, original-vs-mask slider, zoom, pan and fit, continuous brush strokes, existing models/worker processing and cancel controls preserved.
-- Storage & data: measured project/draft/model/cache sizes, file search and sorting, selective offline downloads, cleanup of unselected cache files, backup shortcut and a confirmed full OmniKit data reset. Offline functionality stays exclusively in Storage & data. Existing v3.0 caches may need to be downloaded again after version activation.
-- Reset: close other tabs and finish processing first, export backup if needed, check acknowledgement and type RESET. Removes owned localStorage/sessionStorage keys, the OmniKit IndexedDB database, OmniKit cache names and the matching service worker. Other websites and ordinary downloaded files remain untouched. App defaults/cache can be recreated when reopening.
+- Storage & data: measured project/draft/model/cache sizes, file search and sorting, selective offline downloads, cleanup of unselected cache files, backup shortcut and a confirmed full ToolKits data reset. Offline functionality stays exclusively in Storage & data. Existing v3.0 caches may need to be downloaded again after version activation.
+- Reset: close other tabs and finish processing first, export backup if needed, check acknowledgement and type RESET. Removes owned localStorage/sessionStorage keys, the ToolKits IndexedDB database, ToolKits cache names and the matching service worker. Other websites and ordinary downloaded files remain untouched. App defaults/cache can be recreated when reopening.
 - Single-page editing and scrolling behavior: canvas editors use normal viewport-fit chrome, not browser fullscreen. Their toolbars may scroll horizontally on very narrow windows, properties panes/zoomed drawings scroll internally. Longer forms and documents still scroll when needed. Document Print/Save PDF uses the browser print dialog, not a cloud service.
 
 **Limits:** Document Studio does not yet have arbitrary rich-text editing, editable floating images or digital signatures. Print pagination is browser-controlled; DOCX is a structured editable document, not a pixel-identical PDF. Browser validation of viewport fit, drawing persistence, preview layout, export and reset must be rerun on a machine with Chromium.
@@ -56,14 +56,14 @@ A sitemap is a discovery hint, not a guarantee of indexing or ranking. GitHub pr
 - Batch processing: multi-file image conversion/compression and SHA-256 checksums, sequential processing, ZIP output and per-file error report. Existing batch pixel resizer and batch rename retained.
 - Global search/command palette: Ctrl/Cmd+K, category and purpose search, up/down arrows, Enter, Escape, and workspace commands.
 - Local AI: existing MIT lightweight segmentation and Apache-2.0 English OCR retained; model status synchronization across open tabs.
-- Workspace backup: JSON snapshot of all OmniKit settings and project assets; explicit replacement confirmation. Models and cached code are excluded and can be downloaded again.
+- Workspace backup: JSON snapshot of all ToolKits settings and project assets; explicit replacement confirmation. Models and cached code are excluded and can be downloaded again.
 
 ## Try the workspace
 1. Open **Projects & files**. The Personal workspace retains old preferences, notes, diagrams and resumes without a destructive migration. Create or switch to a separate project if needed.
 2. Add a file, or opt into saving downloads to the project. In a compatible file tool, select the saved file from the picker. For text tools use a compatible text/CSV/JSON file selector. This is intentional, user-driven chaining, not an unattended workflow engine.
 3. Open a second tool from the command palette. Switch tabs to retain live input. Close a tab to release its resources.
 4. In **Storage & offline**, download the desired collections while online. Wait until they read Ready offline; reload once if the service worker is not controlling the page. Install AI models separately. Test offline before travelling.
-5. Back up periodically. Restore replaces this origin's OmniKit settings and project assets; it is not an import/merge operation.
+5. Back up periodically. Restore replaces this origin's ToolKits settings and project assets; it is not an import/merge operation.
 
 See [ARCHITECTURE.md](ARCHITECTURE.md), [OFFLINE_COMPATIBILITY.md](OFFLINE_COMPATIBILITY.md), [CHANGELOG.md](CHANGELOG.md) and [TEST_RESULTS.md](TEST_RESULTS.md). This package passes build and automated tests, including simulated offline service worker tests. Real browser end-to-end checks could not run in the execution environment; run the supplied browser scripts before public release.
 
@@ -165,7 +165,7 @@ The live A4 capacity checker measures rendered block heights at the selected fon
 ### Direct static upload (alternative)
 Choose a new Pages project using Direct Upload and upload the contents of dist/ (not the source directory). This is the exact build included in the ZIP. Depending on the Pages project type, switching between Direct Upload and Git integration may require a new project.
 
-OmniKit never invokes Pulse or uses its Worker, databases or schedules. This design avoids adding Worker/D1 runtime requests from utility operations; ordinary static hosting, build and account limits still apply. Do not alter existing Pulse deployments.
+ToolKits never invokes Pulse or uses its Worker, databases or schedules. This design avoids adding Worker/D1 runtime requests from utility operations; ordinary static hosting, build and account limits still apply. Do not alter existing Pulse deployments.
 
 ## Scope and browser limitations
 
