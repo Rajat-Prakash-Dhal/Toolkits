@@ -1,3 +1,23 @@
+# Dependencies
 node_modules/
-.DS_Store
+
+# Production build
+dist/
+
+# Environment variables
 .env
+.env.*
+!.env.example
+
+# macOS files
+.DS_Store
+
+# Logs
+*.log
+
+# Local caches
+.vite/
+.cache/
+
+# Test coverage
+coverage/
